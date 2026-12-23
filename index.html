@@ -1,627 +1,1861 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1b1410">
-<title>Kunstepoche Barock</title>
-<style>
-:root{
-  --bg1:#1a120d; --bg2:#2b1b14;
-  --text:#f6efe6; --muted:rgba(246,239,230,.68);
-  --glass:rgba(255,255,255,.09); --glass-strong:rgba(255,255,255,.15);
-  --border:rgba(255,255,255,.18);
-  --gold:#e3b76b; --gold2:#f4d79b; --wine:#a8324a; --teal:#4fb3a6;
-  --accent-dark:#2a1a0c;
-  --blob1:#b8742f; --blob2:var(--wine); --blob3:#2f6f78;
-  --radius:24px;
-  --shadow:0 10px 40px rgba(0,0,0,.35);
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
-}
-/* Color themes */
-[data-theme="orange"]{ --gold:#e3b76b; --gold2:#f4d79b; --blob1:#b8742f; --wine:#a8324a; --teal:#4fb3a6; --blob3:#2f6f78; }
-[data-theme="blue"]{ --gold:#6ba3e3; --gold2:#9bc4f4; --blob1:#2f5f9e; --wine:#3a5a8a; --teal:#4f8fb3; --blob3:#2f4f78; }
-[data-theme="teal"]{ --gold:#4fb3a6; --gold2:#7fd4c8; --blob1:#2a8a7a; --wine:#3a6a5a; --teal:#4fb3a6; --blob3:#2f6f68; }
-[data-theme="purple"]{ --gold:#b38ae3; --gold2:#d0b4f4; --blob1:#6a3f9e; --wine:#6a3a8a; --teal:#8a4fb3; --blob3:#4f2f78; }
-[data-theme="wine"]{ --gold:#e37b8b; --gold2:#f4a0b0; --blob1:#a8324a; --wine:#a8324a; --teal:#b34f6a; --blob3:#782f4a; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#09090b" id="meta-theme-color" />
+  <title>Simson-Tracker</title>
+  <style>
+    :root {
+      --bg-primary: #09090b;
+      --bg-secondary: #111218;
+      --bg-gradient-1: rgba(10, 132, 255, 0.45);
+      --bg-gradient-2: rgba(94, 92, 230, 0.35);
+      --surface: rgba(255, 255, 255, 0.06);
+      --surface-hover: rgba(255, 255, 255, 0.11);
+      --surface-elevated: rgba(22, 22, 30, 0.72);
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+      --text-primary: #f5f5f7;
+      --text-secondary: rgba(245, 245, 247, 0.68);
+      --text-tertiary: rgba(245, 245, 247, 0.44);
+      --accent: #0a84ff;
+      --accent-2: #5e5ce6;
+      --accent-glow: rgba(10, 132, 255, 0.38);
+      --cyan: #64d2ff;
+      --success: #30d158;
+      --success-bg: rgba(48, 209, 88, 0.14);
+      --warning: #ffd60a;
+      --warning-bg: rgba(255, 214, 10, 0.14);
+      --danger: #ff453a;
+      --danger-bg: rgba(255, 69, 58, 0.14);
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+      --shadow-card: 0 12px 34px rgba(0, 0, 0, 0.32), var(--glass-highlight);
+      --shadow-modal: 0 28px 72px rgba(0, 0, 0, 0.62), var(--glass-highlight);
+      --blur: blur(24px) saturate(180%);
+      --sidebar-width: 266px;
+      --bottom-nav-height: 76px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    [data-theme="light"] {
+      --bg-primary: #eef1f7;
+      --bg-secondary: #ffffff;
+      --surface: rgba(255, 255, 255, 0.72);
+      --surface-hover: rgba(255, 255, 255, 0.92);
+      --surface-elevated: rgba(255, 255, 255, 0.88);
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(0, 0, 0, 0.04);
+      --text-primary: #111114;
+      --text-secondary: rgba(17, 17, 20, 0.62);
+      --text-tertiary: rgba(17, 17, 20, 0.42);
+      --cyan: #00a3c4;
+      --success: #248a3d;
+      --success-bg: rgba(52, 199, 89, 0.14);
+      --warning: #b25000;
+      --warning-bg: rgba(255, 204, 0, 0.18);
+      --danger: #d70015;
+      --danger-bg: rgba(255, 59, 48, 0.12);
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.06), var(--glass-highlight);
+      --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.18), var(--glass-highlight);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; font-family: var(--font-sans); background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.45; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    body { position: relative; min-height: 100dvh; }
+    .ambient-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .ambient-bg::before, .ambient-bg::after { content: ""; position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.72; }
+    .ambient-bg::before { width: 60vw; height: 60vw; max-width: 740px; max-height: 740px; top: -18%; left: -12%; background: radial-gradient(circle, var(--bg-gradient-1) 0%, transparent 72%); transition: background 0.5s ease; }
+    .ambient-bg::after { width: 55vw; height: 55vw; max-width: 680px; max-height: 680px; bottom: -18%; right: -12%; background: radial-gradient(circle, var(--bg-gradient-2) 0%, transparent 72%); transition: background 0.5s ease; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    .app-shell { display: flex; min-height: 100dvh; width: 100%; }
+    .sidebar { display: none; position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-width); padding: 24px 16px; background: var(--surface-elevated); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border-right: 1px solid var(--border); flex-direction: column; z-index: 40; }
+    .sidebar-brand { display: flex; align-items: center; gap: 12px; padding: 6px 10px 24px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+    .brand-icon { width: 44px; height: 44px; border-radius: 13px; overflow: hidden; border: 1px solid var(--border-strong); box-shadow: 0 6px 18px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.25); flex-shrink: 0; background: #12151e; }
+    .brand-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-text h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; display: flex; align-items: center; gap: 6px; }
+    .version-badge { font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: var(--surface-hover); border: 1px solid var(--border-strong); color: var(--accent); letter-spacing: 0.03em; }
+    .brand-text span { font-size: 12px; color: var(--text-secondary); }
+    .mobile-brand-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .mobile-brand-left { display: flex; align-items: center; gap: 10px; }
+    @media (min-width: 900px) { .mobile-brand-bar { display: none; } }
+    .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+    @media (min-width: 560px) { .theme-grid { grid-template-columns: repeat(5, 1fr); } }
+    .theme-tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 8px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--surface); cursor: pointer; transition: all 0.2s ease; font-size: 11px; font-weight: 600; color: var(--text-secondary); text-align: center; }
+    .theme-tile:hover { transform: translateY(-2px); border-color: var(--border-strong); color: var(--text-primary); }
+    .theme-tile.active { border-color: var(--accent); color: var(--text-primary); box-shadow: 0 0 0 2px var(--accent-glow); }
+    .theme-swatch { width: 100%; height: 44px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.22); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 4px 12px rgba(0,0,0,0.25); }
+    .accent-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+    .accent-dot { width: 34px; height: 34px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: transform 0.16s ease, box-shadow 0.2s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.35); }
+    .accent-dot:hover { transform: scale(1.12); }
+    .accent-dot.active { border-color: #fff; box-shadow: 0 0 0 3px var(--accent-glow); }
+    .color-picker-wrap { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 6px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--text-secondary); cursor: pointer; }
+    .color-picker-wrap input[type="color"] { width: 24px; height: 24px; border: none; background: transparent; cursor: pointer; padding: 0; border-radius: 50%; overflow: hidden; }
+    .nav-btn { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid transparent; background: transparent; color: var(--text-secondary); font-size: 15px; font-weight: 500; cursor: pointer; transition: all 0.2s ease; text-align: left; }
+    .nav-btn:hover { background: var(--surface-hover); color: var(--text-primary); }
+    .nav-btn.active { background: var(--surface-hover); border-color: var(--border); color: var(--text-primary); font-weight: 600; }
+    .nav-btn.active svg { color: var(--accent); }
+    .sidebar-cta { margin-top: 16px; }
+    .main-content { flex: 1; width: 100%; padding: calc(18px + env(safe-area-inset-top)) 16px calc(var(--bottom-nav-height) + 28px + env(safe-area-inset-bottom)); max-width: 1120px; margin: 0 auto; }
+    .view { display: none; animation: fadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .view.active { display: block; }
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .bottom-nav { position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); height: 66px; padding: 6px 8px; border-radius: 22px; background: var(--surface-elevated); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: 1px solid var(--border-strong); box-shadow: 0 12px 32px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: space-around; z-index: 50; }
+    .bnav-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; flex: 1; height: 100%; border: none; background: transparent; color: var(--text-tertiary); font-size: 10px; font-weight: 500; cursor: pointer; border-radius: 14px; transition: all 0.2s ease; }
+    .bnav-btn.active { color: var(--accent); font-weight: 600; }
+    .bnav-add { width: 48px; height: 48px; border-radius: 16px; border: none; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; display: grid; place-items: center; box-shadow: 0 6px 18px var(--accent-glow); cursor: pointer; transition: transform 0.16s ease; margin: 0 6px; flex-shrink: 0; }
+    .bnav-add:active { transform: scale(0.92); }
+    @media (min-width: 900px) {
+      .sidebar { display: flex; }
+      .bottom-nav { display: none; }
+      .main-content { margin-left: var(--sidebar-width); padding: 32px 36px 48px; max-width: calc(100% - var(--sidebar-width)); }
+    }
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+    .page-header .eyebrow { font-size: 13px; font-weight: 500; color: var(--text-secondary); margin-bottom: 4px; }
+    .page-header h2 { font-size: clamp(26px, 4vw, 34px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+    .glass-card { background: var(--surface); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-card); transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; border-radius: var(--radius-sm); border: 1px solid transparent; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.18s ease; white-space: nowrap; }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 6px 20px var(--accent-glow); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-secondary { background: var(--surface-hover); border-color: var(--border); color: var(--text-primary); }
+    .btn-secondary:hover { border-color: var(--border-strong); }
+    .btn-danger { background: var(--danger-bg); border-color: rgba(255, 69, 58, 0.35); color: var(--danger); }
+    .btn-danger-solid { background: var(--danger); color: #fff; }
+    .btn-ghost { background: transparent; color: var(--accent); padding: 6px 10px; font-size: 13px; }
+    .btn-ghost:hover { background: var(--surface); }
+    .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 10px; }
+    .btn-full { width: 100%; }
+    .hero-card { position: relative; overflow: hidden; padding: 26px 24px; border-radius: var(--radius-xl); background: linear-gradient(135deg, var(--accent-glow), rgba(255,255,255,0.05) 68%); border: 1px solid var(--border-strong); box-shadow: var(--shadow-card); margin-bottom: 16px; }
+    [data-theme="light"] .hero-card { background: linear-gradient(135deg, rgba(0,122,255,0.12), rgba(88,86,214,0.08) 65%, rgba(255,255,255,0.85)); border-color: rgba(0,122,255,0.2); }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .hero-label { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); }
+    .hero-value { font-size: clamp(40px, 9vw, 62px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 10px; }
+    .hero-value span { font-size: clamp(20px, 4vw, 28px); font-weight: 600; color: var(--text-secondary); margin-left: 6px; }
+    .hero-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--text-secondary); }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (min-width: 720px) { .stats-grid { grid-template-columns: repeat(5, 1fr); } }
+    .stat-card { padding: 16px; border-radius: var(--radius-md); }
+    .stat-card .label { font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .stat-card .value { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .stat-card .unit { font-size: 12px; font-weight: 500; color: var(--text-secondary); margin-left: 3px; }
+    .dashboard-split { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 900px) { .dashboard-split { grid-template-columns: 1.05fr 0.95fr; } }
+    .card-title-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
+    .card-title { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .last-ride-main { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .distance-badge { display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; background: var(--success-bg); color: var(--success); font-size: 13px; font-weight: 700; }
+    .odo-range { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-secondary); margin-bottom: 8px; }
+    .ride-note-box { font-size: 13px; color: var(--text-secondary); padding: 10px 12px; border-radius: var(--radius-sm); background: rgba(255,255,255,0.04); border: 1px solid var(--border); margin-top: 8px; }
+    [data-theme="light"] .ride-note-box { background: rgba(0,0,0,0.03); }
+    .empty-state { text-align: center; padding: 28px 16px; color: var(--text-secondary); }
+    .empty-state svg { width: 40px; height: 40px; opacity: 0.45; margin-bottom: 10px; }
+    .empty-state h4 { color: var(--text-primary); font-size: 15px; margin-bottom: 6px; }
+    .empty-state p { font-size: 13px; margin-bottom: 14px; }
+    .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    @media (min-width: 720px) { .toolbar { flex-direction: row; align-items: center; } }
+    .search-box { position: relative; flex: 1; }
+    .search-box svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-tertiary); pointer-events: none; }
+    .input, .select, .textarea { width: 100%; padding: 11px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); color: var(--text-primary); font-size: 14px; outline: none; transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease; }
+    .search-box .input { padding-left: 38px; }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); background: var(--surface-hover); }
+    .toolbar-selects { display: flex; gap: 10px; }
+    .toolbar-selects .select { min-width: 140px; }
+    .select option { background: var(--bg-secondary); color: var(--text-primary); }
+    .rides-list { display: flex; flex-direction: column; gap: 12px; }
+    .ride-item { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; }
+    .ride-item-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .ride-date { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .ride-time { font-size: 12px; color: var(--text-tertiary); font-weight: 500; }
+    .ride-item-mid { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .ride-actions { display: flex; gap: 6px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (min-width: 780px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    .segmented { display: inline-flex; background: rgba(255,255,255,0.06); border: 1px solid var(--border); padding: 3px; border-radius: 12px; gap: 2px; }
+    [data-theme="light"] .segmented { background: rgba(0,0,0,0.05); }
+    .seg-btn { border: none; background: transparent; color: var(--text-secondary); padding: 6px 12px; font-size: 12px; font-weight: 600; border-radius: 9px; cursor: pointer; transition: all 0.2s ease; }
+    .seg-btn.active { background: var(--accent); color: #fff; box-shadow: 0 2px 10px var(--accent-glow); }
+    .chart-wrapper { position: relative; width: 100%; height: 250px; margin-top: 8px; }
+    .chart-wrapper.mini { height: 165px; }
+    .chart-tooltip { position: absolute; pointer-events: none; background: var(--surface-elevated); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: 1px solid var(--border-strong); border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 600; box-shadow: 0 8px 20px rgba(0,0,0,0.3); opacity: 0; transform: translate(-50%, -115%); transition: opacity 0.15s ease; white-space: nowrap; z-index: 10; }
+    .chart-tooltip span { display: block; font-weight: 400; font-size: 11px; color: var(--text-secondary); }
+    .settings-stack { display: flex; flex-direction: column; gap: 16px; max-width: 720px; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .setting-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .setting-info h4 { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+    .setting-info p { font-size: 13px; color: var(--text-secondary); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.58); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: none; align-items: flex-end; justify-content: center; z-index: 100; padding: 12px; animation: fadeIn 0.2s ease; }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal-sheet { width: 100%; max-width: 480px; max-height: 92dvh; overflow-y: auto; background: var(--surface-elevated); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: 1px solid var(--border-strong); border-radius: 26px; padding: 22px; box-shadow: var(--shadow-modal); animation: sheetUp 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes sheetUp { from { opacity: 0; transform: translateY(24px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .modal-header h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+    .icon-close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); display: grid; place-items: center; cursor: pointer; color: var(--text-secondary); }
+    .icon-close:hover { background: var(--surface-hover); color: var(--text-primary); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+    .live-distance-box { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: var(--radius-sm); background: rgba(10,132,255,0.12); border: 1px solid rgba(10,132,255,0.28); margin-bottom: 14px; }
+    .live-distance-box.invalid { background: var(--danger-bg); border-color: rgba(255,69,58,0.38); }
+    .live-distance-box.warning { background: var(--warning-bg); border-color: rgba(255,214,10,0.38); }
+    .live-distance-box strong { font-size: 20px; letter-spacing: -0.02em; }
+    .alert-box { padding: 11px 13px; border-radius: var(--radius-sm); font-size: 13px; margin-bottom: 14px; display: none; line-height: 1.4; }
+    .alert-box.show { display: block; }
+    .alert-box.error { background: var(--danger-bg); border: 1px solid rgba(255,69,58,0.35); color: var(--danger); }
+    .alert-box.warn { background: var(--warning-bg); border: 1px solid rgba(255,214,10,0.35); color: var(--warning); }
+    .modal-footer { display: flex; gap: 10px; margin-top: 8px; }
+    .modal-footer .btn { flex: 1; }
+    .toast-container { position: fixed; top: calc(16px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 200; display: flex; flex-direction: column; gap: 8px; pointer-events: none; width: calc(100% - 32px); max-width: 420px; }
+    .toast { padding: 12px 16px; border-radius: 14px; background: var(--surface-elevated); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: 1px solid var(--border-strong); box-shadow: 0 12px 32px rgba(0,0,0,0.35); font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 10px; animation: toastIn 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+    .toast.success svg { color: var(--success); }
+    .toast.error svg { color: var(--danger); }
+    .toast.info svg { color: var(--accent); }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(-12px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-/* Light mode */
-[data-mode="light"]{
-  --bg1:#f5f0e8; --bg2:#e8dfd0;
-  --text:#1a120d; --muted:rgba(26,18,13,.65);
-  --glass:rgba(255,255,255,.55); --glass-strong:rgba(255,255,255,.75);
-  --border:rgba(0,0,0,.12);
-  --shadow:0 10px 40px rgba(0,0,0,.12);
-  --accent-dark:#1a120d;
-}
-[data-mode="light"] .blob{opacity:.28}
-[data-mode="light"] .field input{background:rgba(255,255,255,.7);color:var(--text)}
-[data-mode="light"] .quizpw{background:rgba(0,0,0,.06)}
-[data-mode="light"] ul.points li{background:rgba(0,0,0,.05)}
-[data-mode="light"] .werk{background:rgba(0,0,0,.04)}
-[data-mode="light"] .btn-primary{color:#fff}
-[data-mode="light"] .who button.active{color:#fff}
-
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{
-  font-family:var(--font);color:var(--text);min-height:100vh;
-  background:linear-gradient(160deg,var(--bg1),var(--bg2));
-  background-attachment:fixed;line-height:1.55;overflow-x:hidden;
-  transition: background .4s, color .3s;
-}
-.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;animation:float 22s ease-in-out infinite;transition:background .5s}
-.b1{width:46vmax;height:46vmax;background:var(--blob1);top:-12vmax;left:-10vmax}
-.b2{width:40vmax;height:40vmax;background:var(--blob2);bottom:-14vmax;right:-8vmax;animation-delay:-7s}
-.b3{width:30vmax;height:30vmax;background:var(--blob3);top:35%;left:45%;opacity:.35;animation-delay:-14s}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(4vmax,3vmax) scale(1.08)}}
-
-.glass{
-  background:var(--glass);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  -webkit-backdrop-filter:blur(24px) saturate(160%);
-  backdrop-filter:blur(24px) saturate(160%);
-  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.22);
-}
-button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:none}
-[hidden]{display:none !important}
-
-/* ---------- Login ---------- */
-#login{min-height:100vh;display:grid;place-items:center;padding:24px}
-.login-card{width:100%;max-width:420px;padding:36px 28px;text-align:center;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
-.login-card .crest{font-size:46px;margin-bottom:6px}
-.login-card h1{font-size:28px;letter-spacing:-.02em;margin-bottom:6px}
-.login-card p.sub{color:var(--muted);font-size:15px;margin-bottom:22px}
-.who{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.who button[data-who="Schule"]{grid-column:1 / -1}
-.who button{
-  padding:12px;border-radius:16px;background:var(--glass);border:1px solid var(--border);
-  font-weight:600;font-size:15px;transition:.25s;
-}
-.who button.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--accent-dark);border-color:transparent;transform:scale(1.02)}
-.field{position:relative;margin-bottom:12px}
-.field input{
-  width:100%;padding:15px 48px 15px 18px;border-radius:16px;font-size:16px;font-family:inherit;
-  background:rgba(0,0,0,.25);border:1px solid var(--border);color:var(--text);outline:none;transition:.25s;
-}
-.field input:focus{border-color:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb, var(--gold) 25%, transparent)}
-.field .eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);padding:8px;font-size:18px;opacity:.75}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:14px 24px;border-radius:16px;font-weight:700;font-size:16px;transition:.25s;
-}
-.btn-primary{width:100%;background:linear-gradient(135deg,var(--gold2),var(--gold) 50%,color-mix(in srgb,var(--gold) 70%,#000));color:var(--accent-dark);box-shadow:0 8px 24px color-mix(in srgb,var(--gold) 30%,transparent)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px color-mix(in srgb,var(--gold) 45%,transparent)}
-.btn-primary:active{transform:scale(.98)}
-.error{color:#ff9aa8;font-size:14px;min-height:20px;margin-top:10px}
-.shake{animation:shake .4s}
-@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-.note{margin-top:16px;font-size:12px;color:var(--muted)}
-
-.btn-quiz{background:linear-gradient(135deg,#6a8cff,#4a5fd6);color:#fff;text-decoration:none;box-shadow:0 8px 26px rgba(74,95,214,.4)}
-.btn-quiz:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(74,95,214,.55)}
-.btn-sol{background:linear-gradient(135deg,#5ac18e,#2e9b6a);color:#fff;text-decoration:none;box-shadow:0 8px 26px rgba(46,155,106,.4)}
-.btn-sol:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(46,155,106,.55)}
-.quizpw{margin-top:16px;padding:12px 16px;border-radius:14px;background:rgba(0,0,0,.22);font-size:15px}
-.quizpw code{white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(255,255,255,.12);padding:3px 9px;border-radius:8px;user-select:all}
-.quizpw small{display:block;color:var(--muted);margin-top:4px;font-size:13px}
-.school{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px}
-.school .btn{width:100%;max-width:380px;padding:22px 24px;font-size:19px;border-radius:22px}
-.school-out{margin-top:18px}
-
-/* ---------- App ---------- */
-#app{max-width:1060px;margin:0 auto;padding:0 18px 80px}
-.topbar{
-  position:sticky;top:12px;z-index:20;margin:12px 0 22px;padding:10px 14px;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:999px;
-}
-.brand{font-weight:700;letter-spacing:-.01em;padding-left:8px;white-space:nowrap}
-.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(0,0,0,.25)}
-.tabs button{padding:8px 18px;border-radius:999px;font-weight:600;font-size:14px;transition:.3s;color:var(--muted)}
-.tabs button.active{background:var(--glass-strong);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.25)}
-.topbar-right{display:flex;align-items:center;gap:8px}
-.logout{padding:9px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--border);font-size:14px;font-weight:600;transition:.25s;white-space:nowrap}
-.logout:hover{background:var(--glass-strong)}
-.settings-btn{padding:9px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--border);font-size:16px;transition:.25s}
-.settings-btn:hover{background:var(--glass-strong)}
-
-/* Settings panel */
-.settings-panel{
-  position:fixed;top:70px;right:18px;z-index:40;width:min(320px,calc(100vw - 36px));
-  padding:18px;border-radius:20px;animation:rise .35s cubic-bezier(.2,.8,.2,1);
-}
-.settings-panel h4{font-size:15px;margin-bottom:10px;letter-spacing:-.01em}
-.settings-meta{font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:14px}
-.settings-meta strong{color:var(--text)}
-.color-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.color-swatch{
-  width:36px;height:36px;border-radius:12px;border:2px solid transparent;cursor:pointer;
-  transition:.2s;box-shadow:0 2px 8px rgba(0,0,0,.25);
-}
-.color-swatch.active{border-color:var(--text);transform:scale(1.12)}
-.color-swatch[data-t="orange"]{background:linear-gradient(135deg,#e3b76b,#c98e3c)}
-.color-swatch[data-t="blue"]{background:linear-gradient(135deg,#6ba3e3,#3a6fad)}
-.color-swatch[data-t="teal"]{background:linear-gradient(135deg,#4fb3a6,#2a8a7a)}
-.color-swatch[data-t="purple"]{background:linear-gradient(135deg,#b38ae3,#6a3f9e)}
-.color-swatch[data-t="wine"]{background:linear-gradient(135deg,#e37b8b,#a8324a)}
-.mode-row{display:flex;gap:8px}
-.mode-btn{
-  flex:1;padding:10px;border-radius:12px;background:var(--glass);border:1px solid var(--border);
-  font-weight:600;font-size:13px;transition:.25s;
-}
-.mode-btn.active{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--accent-dark);border-color:transparent}
-
-.hero{padding:30px 28px;margin-bottom:20px;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
-.hero h2{font-size:clamp(24px,4.5vw,36px);letter-spacing:-.025em;line-height:1.2;margin-bottom:10px}
-.hero p{color:var(--muted);max-width:640px;font-size:16px}
-.hero .actions{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px}
-.btn-ppt{
-  background:linear-gradient(135deg,#e8643b,#c4391d);color:#fff;text-decoration:none;
-  box-shadow:0 8px 26px rgba(196,57,29,.4);
-}
-.btn-ppt:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(196,57,29,.55)}
-
-.admin-box{
-  margin-top:18px;padding:14px 16px;border-radius:16px;
-  background:color-mix(in srgb,var(--gold) 12%,transparent);
-  border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);
-}
-.admin-box .label{font-size:12px;font-weight:700;color:var(--gold2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
-.admin-box ul{list-style:none;display:grid;gap:4px}
-.admin-box li{font-size:14.5px;line-height:1.45}
-
-.dash{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
-.stat{padding:18px 20px;animation:rise .7s .1s cubic-bezier(.2,.8,.2,1) both}
-.stat .label{font-size:13px;color:var(--muted);margin-bottom:4px}
-.stat .value{font-size:28px;font-weight:700;letter-spacing:-.02em}
-.bar{height:8px;border-radius:99px;background:rgba(0,0,0,.3);overflow:hidden;margin-top:10px}
-.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .6s cubic-bezier(.2,.8,.2,1)}
-
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 4px 14px}
-.section-head h3{font-size:22px;letter-spacing:-.02em}
-.section-head .small{font-size:13px;color:var(--muted)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;margin-bottom:6px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{
-  flex:0 0 auto;padding:9px 15px;border-radius:999px;background:var(--glass);border:1px solid var(--border);
-  font-size:13.5px;font-weight:600;transition:.25s;white-space:nowrap;
-}
-.chip:hover{background:var(--glass-strong);transform:translateY(-1px)}
-.chip.done::before{content:"✓ ";color:var(--teal)}
-
-.topics{display:grid;gap:14px}
-.topic{overflow:hidden;animation:rise .6s cubic-bezier(.2,.8,.2,1) both;scroll-margin-top:90px;transition:border-color .3s}
-.topic.done{border-color:rgba(79,179,166,.55)}
-.topic-head{
-  width:100%;display:flex;align-items:center;gap:14px;padding:18px 20px;text-align:left;
-}
-.num{
-  flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
-  font-weight:800;font-size:15px;color:var(--accent-dark);background:linear-gradient(135deg,var(--gold2),var(--gold));
-}
-.topic.done .num{background:linear-gradient(135deg,#8fe0d4,var(--teal))}
-.topic-title{flex:1;font-size:clamp(16px,2.6vw,19px);font-weight:700;letter-spacing:-.01em;line-height:1.3}
-.topic-title small{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:2px}
-.chev{flex:0 0 auto;font-size:20px;color:var(--muted);transition:transform .35s}
-.topic.open .chev{transform:rotate(180deg)}
-.topic-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
-.topic.open .topic-body{grid-template-rows:1fr}
-.topic-inner{overflow:hidden;min-height:0}
-.topic-content{padding:2px 22px 22px}
-.sub{font-size:13px;font-weight:700;color:var(--gold2);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 10px}
-.sub:first-child{margin-top:4px}
-ul.points{list-style:none;display:grid;gap:8px}
-ul.points li{
-  position:relative;padding:11px 14px 11px 38px;border-radius:14px;background:rgba(0,0,0,.2);
-  font-size:15.5px;line-height:1.5;
-}
-ul.points li::before{content:"";position:absolute;left:15px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
-.werk{margin-top:18px;padding:16px;border-radius:18px;background:color-mix(in srgb,var(--gold) 10%,transparent);border:1px solid color-mix(in srgb,var(--gold) 28%,transparent)}
-.werk .sub{margin-top:0}
-.topic-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
-.learn{
-  padding:10px 18px;border-radius:14px;background:var(--glass);border:1px solid var(--border);font-weight:600;font-size:14px;transition:.25s;
-}
-.learn:hover{background:var(--glass-strong)}
-.learn.on{background:linear-gradient(135deg,#8fe0d4,var(--teal));color:#07302b;border-color:transparent}
-.nextprev{display:flex;gap:8px}
-.nextprev button{padding:10px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--border);font-size:14px;font-weight:600}
-.nextprev button:hover{background:var(--glass-strong)}
-.expand-all{padding:8px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--border);font-size:13px;font-weight:600}
-
-/* Solutions view */
-.sol-list{display:grid;gap:12px}
-.sol-item{padding:16px 18px;border-radius:16px;background:rgba(0,0,0,.18)}
-.sol-item .q{font-weight:600;margin-bottom:6px;font-size:15px}
-.sol-item .a{color:var(--teal);font-size:14.5px}
-.sol-item .nr{display:inline-block;width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--accent-dark);font-weight:800;font-size:13px;text-align:center;line-height:28px;margin-right:8px}
-
-footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-
-@media (max-width:720px){
-  .dash{grid-template-columns:1fr}
-  .topbar{border-radius:26px;flex-wrap:wrap;justify-content:center}
-  .brand{display:none}
-  .hero{padding:24px 20px}
-  .topic-head{padding:16px}
-  .topic-content{padding:2px 14px 18px}
-  .btn{width:100%}
-  .settings-panel{right:12px;left:12px;width:auto}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
-</style>
+    /* ===== LOCK SCREEN / PIN PAD ===== */
+    #lock-screen {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #05050a;
+      padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #lock-screen.unlocked {
+      opacity: 0; visibility: hidden; pointer-events: none;
+    }
+    #lock-screen .lock-logo {
+      width: 72px; height: 72px; border-radius: 18px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.2);
+      margin-bottom: 18px;
+    }
+    #lock-screen .lock-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #lock-screen .lock-title {
+      font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: #f5f5f7; margin-bottom: 4px;
+    }
+    #lock-screen .lock-sub {
+      font-size: 13px; color: rgba(245,245,247,0.55); margin-bottom: 28px;
+    }
+    #pin-dots {
+      display: flex; gap: 14px; margin-bottom: 12px; min-height: 16px;
+    }
+    #pin-dots .dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.35);
+      background: transparent;
+      transition: all 0.15s ease;
+    }
+    #pin-dots .dot.filled {
+      background: #0a84ff; border-color: #0a84ff;
+      box-shadow: 0 0 12px rgba(10,132,255,0.55);
+    }
+    #pin-dots .dot.error {
+      background: #ff453a; border-color: #ff453a;
+      animation: pinShake 0.4s ease;
+    }
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    #pin-error {
+      font-size: 13px; color: #ff453a; min-height: 20px; margin-bottom: 16px;
+      opacity: 0; transition: opacity 0.2s ease;
+    }
+    #pin-error.show { opacity: 1; }
+    #pin-pad {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      width: 100%; max-width: 280px; user-select: none; -webkit-user-select: none;
+    }
+    .pin-key {
+      aspect-ratio: 1; max-height: 72px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.08);
+      color: #f5f5f7;
+      font-size: 28px; font-weight: 500;
+      display: grid; place-items: center;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.1s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .pin-key:active, .pin-key.pressed {
+      background: rgba(255,255,255,0.22);
+      transform: scale(0.94);
+    }
+    .pin-key.action {
+      font-size: 15px; font-weight: 600; color: rgba(245,245,247,0.7);
+    }
+    .pin-key.empty { visibility: hidden; pointer-events: none; }
+    #app-shell-wrap {
+      display: none;
+    }
+    #app-shell-wrap.ready {
+      display: block;
+    }
+  </style>
 </head>
 <body>
-<div class="blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 
-<!-- LOGIN -->
-<section id="login">
-  <form class="glass login-card" id="loginForm" autocomplete="off">
-    <div class="crest">🎭</div>
-    <h1>Kunstepoche Barock</h1>
-    <p class="sub">Bitte wähle deinen Zugang und gib dein Passwort ein.</p>
-    <div class="who" role="radiogroup" aria-label="Wer bist du?">
-      <button type="button" data-who="Florian" class="active" role="radio" aria-checked="true">Florian</button>
-      <button type="button" data-who="Sascha" role="radio" aria-checked="false">Sascha</button>
-      <button type="button" data-who="Schule" role="radio" aria-checked="false">🎓 Schule</button>
+  <!-- LOCK SCREEN -->
+  <div id="lock-screen" role="dialog" aria-modal="true" aria-label="PIN-Eingabe">
+    <div class="lock-logo"><img src="data:image/jpeg;base64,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" alt="" /></div>
+    <div class="lock-title">Simson-Tracker</div>
+    <div class="lock-sub">PIN eingeben</div>
+    <div id="pin-dots" aria-hidden="true">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
     </div>
-    <div class="field">
-      <input type="password" id="pw" placeholder="Dein Passwort" aria-label="Passwort" autocomplete="current-password" required>
-      <button type="button" class="eye" id="eye" aria-label="Passwort anzeigen">👁️</button>
+    <div id="pin-error" role="alert"></div>
+    <div id="pin-pad" role="group" aria-label="Ziffernblock">
+      <button type="button" class="pin-key" data-digit="1">1</button>
+      <button type="button" class="pin-key" data-digit="2">2</button>
+      <button type="button" class="pin-key" data-digit="3">3</button>
+      <button type="button" class="pin-key" data-digit="4">4</button>
+      <button type="button" class="pin-key" data-digit="5">5</button>
+      <button type="button" class="pin-key" data-digit="6">6</button>
+      <button type="button" class="pin-key" data-digit="7">7</button>
+      <button type="button" class="pin-key" data-digit="8">8</button>
+      <button type="button" class="pin-key" data-digit="9">9</button>
+      <button type="button" class="pin-key empty" tabindex="-1" aria-hidden="true"></button>
+      <button type="button" class="pin-key" data-digit="0">0</button>
+      <button type="button" class="pin-key action" data-action="del" aria-label="Löschen">⌫</button>
     </div>
-    <button type="submit" class="btn btn-primary">Anmelden</button>
-    <div class="error" id="err" role="alert"></div>
-    <div class="note">🔒 Private Seite für unsere Präsentation</div>
-  </form>
-</section>
+  </div>
 
-<!-- APP (wird erst nach Anmeldung aufgebaut) -->
-<main id="app" hidden></main>
+  <div id="app-shell-wrap">
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
-<script>
-(function(){
-  "use strict";
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCABgAGADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD4mNAXJpQMmpAteoec2IFqQKe9PVCegqZY6pIhshCegp3lk1YCH0p3lmqsTzIqmM00qemKueWfSmlPWjlHzFMr6UwjIq20eahZOealoaZWKkU0CpiKZtwaktO44D0qVUzTVFWYkJIABJJwAKpIhscidhVmK3LTIhKoWYLlztAycZJ7D3q7aWE8cuZ7KVjuXbhgAOecjvx9K66/1CG9trt2bUbeVWP2e3traD7OsYPGTncPlB6A8/jWlmC9nyOU5WfRJX/UoeFvBsvjDU7fS9MVbeSESPf31zOoto0DcSZx8qgfUscYr0+X4ZeBdGWK2aS41Od8Dz7qVrZXOcZSFFZwM9N5BPoKw9A1GPQPA1vISxkuCtw5XAbzGJ8tvfYikgf3mz2qnL4ilur8afbXc20SF0lMIeV2PsDnP49a6JU7U79Txqkqs6vLB6In1T4eeH7ozppplt54s7vs0zT7eccxSKHI/wB0k+1cBfaPJpok0u4sUmu5WWW3vI5vkaIA5254IPvyMYr0DUr86Jb/AGLVL2Z7mdhLHEYQk0HGQ8ozkMf4Vz7nsDl6s0WueEmvEiLyxlpRvGWaRSN5wP76sCR/eBNclPmekz2VgakKUpVJe8rO3W3n9607Gh4K8D+HdW8D2l7d6ZPqE15dSQXF1Hd+SNNRQNrbf4yc554wMV5LewRxXssMcgdVYhWHcZ616j4ZTUxpd1ZTWKWVvcptcpLsMnsR/CcE85Bxx3rm/F3htNN1Ky07S5Lm6kuC7rYhTJIhOAGAA3fMBwCM/L6U3Fxb5juxmYYSth6NKhC00nzPTX0tq9r69XZaI4RlwcGoyKuTxMjsjqVdSVZSMEEcEGqxHNS0cKYqDkVct8rPGVUsQwIUd+elVY/vVbh3CVShIYHIIOCDVRFI9DtPHmt2upR26aZvu4JoHEUsRdt1upChkzzgDJ4yNvYCnTePLq98OXGnzrZQp9lS28sqVkkUMzAjGR1bv7YqfQfBuoale2SwRXF/qup2s0xe2u43MUbqymSZZAuwAEknf6etTX95qFrdmwl1nw3fPF+7WNJEuQOwUMVI9sZq6dSM3ZPU568ZUZ+yqaS7GauqMfDNmYb0W8sQRd+cY2gqR9cEH86zdC1Gay8UQ30EhSVNzRuLfzyG2kAhMjJ5yPQ4ODXSWiXuoa5HoFr4Y0i+uJSSjLa7FcL1YsWUYHqa77w3Hq/w2h1DWdZ0G3srWUpG91ppjPkAEjnad20lvvDjpzVVa9oqJ7WQ5FVxtdSvyQvrOzcVZX1e33vQ8uufD/iS/u7jXn0nW9Rg3gtcC3aN3kIzkqQWx/tDPuRWxYaLqmpalFb6Vc3OpPqChbTzXCoMhRJG7nA8xGKqcdiDxmvUNS+PGnw2oR7g6nMFIU/OXx7kNj9PrXkMXiyebULlLWyjgWW9XUbNXc5inUfMMjHEgGCPVV9KxhOctbWO7Pcow2XQ5aOKVSTeqWvzum/uepDq82v6Nq/9gOstje+cYpFjXLxtu27I17MSMZHPTnrV/wAF6fPJ4yM+k22paLfQ3S2l3qjzLLNprsHAaMNgmVyhUk52fNjqCLVxpPxE1rU7vxnqvg7Vbw3H7/z1tc7GLh/MC9R06471jHx86XLN9juAwcSOFCgkrJLIS3uPNPJ6YrWKVSMfaWequulup8fisLiqUbSg4trrp+e551KS7MzEksSST3NVSPmIq3JjcQucZ4zVV+HrJnoR2BPvVajPIqmh5FWUPcURCWx6b4UuLjUfDkfhTSPtU97fyFr9oFeQtCvKQYX5igwzuB1xjvSRySxX6GXRF0+xgcn/AE0PHcYTncEyoXp0AwPfrXP+HNcvtB8QQ6xaGXTllJ2NaOY8gfKyqSSRnJ6969Jg+KHxPjIx4t0/WLNM7JNSkjYKp7PFJyDjqAD7ZrWFoJ2W5nHCym3KDvrr39fTp5eRzOk6w+jXcGo29wZlQ+bFvbLfNxIgI4K5J56cZrsLnXNQ+IUsXh3RLckORPeC9nWEGNSCVBBPXj5v8awr74gaVrfiC0tfE3h7Q7iyMyJcXtlaC1kWMn52TYBjGSRkc4561sat4LOgfHWz8JeHJby2s9REbwXccwdhAR+8LEqc7djfUbatUHVtO22n+R20uJsTllCrlsKloTTb6ropWfmt+6Nq80SbwX4Vm0nVPCekXserSzvbw+clyqS7CVUSrh0YKMhT1xgd6840lLbSvB0eoSQ28099G8zSyw+abeCJwqhB03SPwSegHua9h0Hw94O8TfF290K48Yau66ZK1rY2TSq0skgizNcbwmAq5KDI6g8141fTWVl4jv8AwveSypp0Am06KT77RqJiyuQMbsMFJHcZxXF9ag8RPDK/NCzejt1277dDzcBmdN8/Inz8q5dNrta6/wB3mXXV9zrvElrrcOnr8SNM0V18PXccNxNJa3LQ3NjI4CtGBu4RXHynbt2umcZzXCaxNqtn4u+32OtMk+oxNE95M+0OkiDJZj0DIwz6HNb8tz4kn8LN4fu9c0C30p40hm1GK7EjSRKQQoiB3E8DjYCcAEjk1xPijU7a/wBSCWKOlpAqxwq5BYIqhFzjvhcn3JrrjVi1puhyrVK14Sk3F6u7bV/R9dznZBhiOOOOKqv96rDmqrH5jWUjeOwxfrViNqpq3P0qZHwCR9alMpovqQeDWlp8NtcyJHdamtnGW2l3V3CjGc4Xt2/Guti8C6DMtpJFqOqGCSGMvM0aKWkMkCsojIDLgTNjOQcKQeSKlh8BaHA4N9r80ytdTJELJAd8ITdEzNhvLZ+c5BCgc9apVI7nqy4dx/SNvO66nM6jpmkWTKLHXrfUwybmMUEke05+6Q4BJ75HHNek6V8R7OLwpZ395PG+t6dZyWcJcne4woH4EKmfo3rXODwPpCwtBNd6rFdbXn84xxtbRKs/l+Q7g/64gZyPlyVGCDmqut+F9D0LVNPEmqXl/p91fTwGS1CLJ5SMiqQGGFfczBgePl46iu3DZh9XlKUFuv8Ag3Xmuh5eP4axSoOriIPlhZt6X102872ehd+GHiO20P4kRapqd+kCNHMJLiVsDcynqfcn9ayL3UPDN74z1a+1u11G8tprmR4Tp9wkJILsckurZBGMV0954A8LDTtclsNV1kS6fcXltF5/kHe1uiEEouHYSO+0bM7cgtxVW++HWmaXMs11f6le28NiZLmCwSN7h7pXRJIo+SNi+YG3MM4U8V5dFU61ZzinzSVvu1PDVWh7R1L6tJfd/wAOcJdy6YbtzZxXi23mZSOWbL+Xn7pYDG7HcDHtWa7AfdGB6V6PbeAdBuF0eZ9V1QJqFzFbyQeVGs9oGnkQySrztG2NQBzlyQSABmNfAvhaew1Kcanq1v8AZ3kSN5GhYKEtvOLspVXcFvlwgyOpzivT+p1rL3TpWOpLRt6ep5pI1V2PNKXyASMcdKjJ55rhbPSSIQalVv8A9VQ4pVOKRbVzQF7dNsJuZzsXauZGO0dcDngVLDeTwtvhnljbO7cjlTn1471nq3rx71IGP/6qLg5Sve+pfW6mEZjE8gQtvK7zgt649fel892HLscEnkk8+v1qiHPrTw5qrkO73Ze+2XAbeJ5Q2S24Oc5PU5z1PemLdTRvvjnljbdv3I5U7vXI7+9VN7elNLnuafN2JUEWTdzIdyTyq2MZDkHGc/z5qKW8upJA8l1OzDozSMT0x1z6cVAW9KYzGlzPuNRQjNz/AEqMtk4oJ/8A10gqTRKx/9k=" alt="Simson-Tracker Logo" />
+        </div>
+        <div class="brand-text">
+          <h1>Simson-Tracker <span class="version-badge">V1.1.1</span></h1>
+          <span id="sidebar-moped-name">Simson S51</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav" aria-label="Hauptnavigation">
+        <button class="nav-btn active" data-view="dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-btn" data-view="rides">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+          Fahrten
+        </button>
+        <button class="nav-btn" data-view="stats">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Statistiken
+        </button>
+        <button class="nav-btn" data-view="settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Einstellungen
+        </button>
+      </nav>
+      <div class="sidebar-cta">
+        <button class="btn btn-primary btn-full" id="sidebar-add-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Fahrt erfassen
+        </button>
+      </div>
+    </aside>
 
-  var ITER=600000;
-  /* Alle Inhalte (Links, Quiz-Passwort, Stichpunkte) sind AES-256-GCM-verschlüsselt. Der Schlüssel wird per PBKDF2 aus dem Passwort bzw. PIN abgeleitet und nie gespeichert. */
-  var ENC = {"Florian":{"s":"lLt4ctuLc1QeUelsh/aSdw==","i":"fOhYQNekX0dH/ogL","c":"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"},"Sascha":{"s":"Eo4rbg/Q1VP2ah/Kyp053A==","i":"LZMQhwvr+yVLAbIj","c":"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"},"Schule":{"s":"/OJmp5qEpWxU+UKENscAJQ==","i":"bbRSfFDiN8Q1G4We","c":"uSqHBnJxyU+dzw96+oPoLlghC34+1oditCFtPQpjiysDZx3GBeAJzG/sZ5YXMGtOsgVWMuNlZdvLVBSw8Gl+VbNnthzl91AVmDFr/xK7qXgOwbvAvfUrmwBsd1CEkmPSgpIuB4dm8CO4ehpSZT3rXahFNrp0ws2Fdsr6aJ60Tcxu0WNzIqrkH9Hvpl0Mh2aCqsH5DfKDlAqwgGwFuHsg29jIpkpGM/uW"}};
-  var P = null;
-  var VERSION = "1.5";
-  var SOLUTIONS = [
-    {nr:1, q:"In welchem Zeitraum wird der Barock ungefähr angesetzt?", a:"B ca. 1600 bis 1770"},
-    {nr:2, q:"Woher stammt vermutlich der Begriff „Barock“?", a:"C portugiesisch „barroco“ (unregelmäßige Perle)"},
-    {nr:3, q:"Welche Rolle spielte die Gegenreformation?", a:"A Die Kirche wollte wieder mehr Menschen gewinnen und gestaltete Kirchen besonders prachtvoll"},
-    {nr:4, q:"Wie nutzten Herrscher wie Ludwig XIV. Kunst und Architektur?", a:"D Um ihre Macht darzustellen"},
-    {nr:5, q:"Welche Merkmale sind typisch für die Barockkunst?", a:"B Bewegte Körperhaltungen, diagonale Linien, starke Hell-Dunkel-Kontraste"},
-    {nr:6, q:"Welches Bauwerk wurde unter August dem Starken ausgebaut?", a:"A Dresdner Zwinger"},
-    {nr:7, q:"Was kennzeichnet barocke Architektur?", a:"C Große Kuppeln, geschwungene Fassaden, prunkvolle Innenräume"},
-    {nr:8, q:"Wie wird Licht in barocken Gemälden häufig eingesetzt?", a:"D Wie ein Spotlight, lenkt die Aufmerksamkeit auf bestimmte Figuren"},
-    {nr:9, q:"Wofür ist Caravaggio besonders bekannt?", a:"B Starker Licht-Schatten-Kontrast (Chiaroscuro) und realistische Figuren"},
-    {nr:10, q:"Welche Aussage über Rubens stimmt?", a:"A Flämischer Maler, arbeitete hauptsächlich in Antwerpen, auch Diplomat"},
-    {nr:11, q:"Material der Skulpturen und wichtigster Bildhauer?", a:"C Marmor – Gian Lorenzo Bernini"},
-    {nr:12, q:"Was löste den Barock ab etwa 1770 ab?", a:"D Der Klassizismus (Orientierung an der Antike)"}
-  ];
+    <main class="main-content">
+      <!-- DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="mobile-brand-bar">
+          <div class="mobile-brand-left">
+            <div class="brand-icon" style="width:38px;height:38px;border-radius:11px;">
+              <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCABgAGADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD4mNAXJpQMmpAteoec2IFqQKe9PVCegqZY6pIhshCegp3lk1YCH0p3lmqsTzIqmM00qemKueWfSmlPWjlHzFMr6UwjIq20eahZOealoaZWKkU0CpiKZtwaktO44D0qVUzTVFWYkJIABJJwAKpIhscidhVmK3LTIhKoWYLlztAycZJ7D3q7aWE8cuZ7KVjuXbhgAOecjvx9K66/1CG9trt2bUbeVWP2e3traD7OsYPGTncPlB6A8/jWlmC9nyOU5WfRJX/UoeFvBsvjDU7fS9MVbeSESPf31zOoto0DcSZx8qgfUscYr0+X4ZeBdGWK2aS41Od8Dz7qVrZXOcZSFFZwM9N5BPoKw9A1GPQPA1vISxkuCtw5XAbzGJ8tvfYikgf3mz2qnL4ilur8afbXc20SF0lMIeV2PsDnP49a6JU7U79Txqkqs6vLB6In1T4eeH7ozppplt54s7vs0zT7eccxSKHI/wB0k+1cBfaPJpok0u4sUmu5WWW3vI5vkaIA5254IPvyMYr0DUr86Jb/AGLVL2Z7mdhLHEYQk0HGQ8ozkMf4Vz7nsDl6s0WueEmvEiLyxlpRvGWaRSN5wP76sCR/eBNclPmekz2VgakKUpVJe8rO3W3n9607Gh4K8D+HdW8D2l7d6ZPqE15dSQXF1Hd+SNNRQNrbf4yc554wMV5LewRxXssMcgdVYhWHcZ616j4ZTUxpd1ZTWKWVvcptcpLsMnsR/CcE85Bxx3rm/F3htNN1Ky07S5Lm6kuC7rYhTJIhOAGAA3fMBwCM/L6U3Fxb5juxmYYSth6NKhC00nzPTX0tq9r69XZaI4RlwcGoyKuTxMjsjqVdSVZSMEEcEGqxHNS0cKYqDkVct8rPGVUsQwIUd+elVY/vVbh3CVShIYHIIOCDVRFI9DtPHmt2upR26aZvu4JoHEUsRdt1upChkzzgDJ4yNvYCnTePLq98OXGnzrZQp9lS28sqVkkUMzAjGR1bv7YqfQfBuoale2SwRXF/qup2s0xe2u43MUbqymSZZAuwAEknf6etTX95qFrdmwl1nw3fPF+7WNJEuQOwUMVI9sZq6dSM3ZPU568ZUZ+yqaS7GauqMfDNmYb0W8sQRd+cY2gqR9cEH86zdC1Gay8UQ30EhSVNzRuLfzyG2kAhMjJ5yPQ4ODXSWiXuoa5HoFr4Y0i+uJSSjLa7FcL1YsWUYHqa77w3Hq/w2h1DWdZ0G3srWUpG91ppjPkAEjnad20lvvDjpzVVa9oqJ7WQ5FVxtdSvyQvrOzcVZX1e33vQ8uufD/iS/u7jXn0nW9Rg3gtcC3aN3kIzkqQWx/tDPuRWxYaLqmpalFb6Vc3OpPqChbTzXCoMhRJG7nA8xGKqcdiDxmvUNS+PGnw2oR7g6nMFIU/OXx7kNj9PrXkMXiyebULlLWyjgWW9XUbNXc5inUfMMjHEgGCPVV9KxhOctbWO7Pcow2XQ5aOKVSTeqWvzum/uepDq82v6Nq/9gOstje+cYpFjXLxtu27I17MSMZHPTnrV/wAF6fPJ4yM+k22paLfQ3S2l3qjzLLNprsHAaMNgmVyhUk52fNjqCLVxpPxE1rU7vxnqvg7Vbw3H7/z1tc7GLh/MC9R06471jHx86XLN9juAwcSOFCgkrJLIS3uPNPJ6YrWKVSMfaWequulup8fisLiqUbSg4trrp+e551KS7MzEksSST3NVSPmIq3JjcQucZ4zVV+HrJnoR2BPvVajPIqmh5FWUPcURCWx6b4UuLjUfDkfhTSPtU97fyFr9oFeQtCvKQYX5igwzuB1xjvSRySxX6GXRF0+xgcn/AE0PHcYTncEyoXp0AwPfrXP+HNcvtB8QQ6xaGXTllJ2NaOY8gfKyqSSRnJ6969Jg+KHxPjIx4t0/WLNM7JNSkjYKp7PFJyDjqAD7ZrWFoJ2W5nHCym3KDvrr39fTp5eRzOk6w+jXcGo29wZlQ+bFvbLfNxIgI4K5J56cZrsLnXNQ+IUsXh3RLckORPeC9nWEGNSCVBBPXj5v8awr74gaVrfiC0tfE3h7Q7iyMyJcXtlaC1kWMn52TYBjGSRkc4561sat4LOgfHWz8JeHJby2s9REbwXccwdhAR+8LEqc7djfUbatUHVtO22n+R20uJsTllCrlsKloTTb6ropWfmt+6Nq80SbwX4Vm0nVPCekXserSzvbw+clyqS7CVUSrh0YKMhT1xgd6840lLbSvB0eoSQ28099G8zSyw+abeCJwqhB03SPwSegHua9h0Hw94O8TfF290K48Yau66ZK1rY2TSq0skgizNcbwmAq5KDI6g8141fTWVl4jv8AwveSypp0Am06KT77RqJiyuQMbsMFJHcZxXF9ag8RPDK/NCzejt1277dDzcBmdN8/Inz8q5dNrta6/wB3mXXV9zrvElrrcOnr8SNM0V18PXccNxNJa3LQ3NjI4CtGBu4RXHynbt2umcZzXCaxNqtn4u+32OtMk+oxNE95M+0OkiDJZj0DIwz6HNb8tz4kn8LN4fu9c0C30p40hm1GK7EjSRKQQoiB3E8DjYCcAEjk1xPijU7a/wBSCWKOlpAqxwq5BYIqhFzjvhcn3JrrjVi1puhyrVK14Sk3F6u7bV/R9dznZBhiOOOOKqv96rDmqrH5jWUjeOwxfrViNqpq3P0qZHwCR9alMpovqQeDWlp8NtcyJHdamtnGW2l3V3CjGc4Xt2/Guti8C6DMtpJFqOqGCSGMvM0aKWkMkCsojIDLgTNjOQcKQeSKlh8BaHA4N9r80ytdTJELJAd8ITdEzNhvLZ+c5BCgc9apVI7nqy4dx/SNvO66nM6jpmkWTKLHXrfUwybmMUEke05+6Q4BJ75HHNek6V8R7OLwpZ395PG+t6dZyWcJcne4woH4EKmfo3rXODwPpCwtBNd6rFdbXn84xxtbRKs/l+Q7g/64gZyPlyVGCDmqut+F9D0LVNPEmqXl/p91fTwGS1CLJ5SMiqQGGFfczBgePl46iu3DZh9XlKUFuv8Ag3Xmuh5eP4axSoOriIPlhZt6X102872ehd+GHiO20P4kRapqd+kCNHMJLiVsDcynqfcn9ayL3UPDN74z1a+1u11G8tprmR4Tp9wkJILsckurZBGMV0954A8LDTtclsNV1kS6fcXltF5/kHe1uiEEouHYSO+0bM7cgtxVW++HWmaXMs11f6le28NiZLmCwSN7h7pXRJIo+SNi+YG3MM4U8V5dFU61ZzinzSVvu1PDVWh7R1L6tJfd/wAOcJdy6YbtzZxXi23mZSOWbL+Xn7pYDG7HcDHtWa7AfdGB6V6PbeAdBuF0eZ9V1QJqFzFbyQeVGs9oGnkQySrztG2NQBzlyQSABmNfAvhaew1Kcanq1v8AZ3kSN5GhYKEtvOLspVXcFvlwgyOpzivT+p1rL3TpWOpLRt6ep5pI1V2PNKXyASMcdKjJ55rhbPSSIQalVv8A9VQ4pVOKRbVzQF7dNsJuZzsXauZGO0dcDngVLDeTwtvhnljbO7cjlTn1471nq3rx71IGP/6qLg5Sve+pfW6mEZjE8gQtvK7zgt649fel892HLscEnkk8+v1qiHPrTw5qrkO73Ze+2XAbeJ5Q2S24Oc5PU5z1PemLdTRvvjnljbdv3I5U7vXI7+9VN7elNLnuafN2JUEWTdzIdyTyq2MZDkHGc/z5qKW8upJA8l1OzDozSMT0x1z6cVAW9KYzGlzPuNRQjNz/AEqMtk4oJ/8A10gqTRKx/9k=" alt="Simson-Tracker Logo" />
+            </div>
+            <div>
+              <div style="font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px;">
+                Simson-Tracker <span class="version-badge">V1.1.1</span>
+              </div>
+              <div style="font-size:11px;color:var(--text-secondary);" id="mobile-moped-sub">Simson S51</div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" id="dash-add-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Fahrt
+          </button>
+        </div>
 
-  var $ = function(s,r){return (r||document).querySelector(s)};
-  var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+        <header class="page-header">
+          <div>
+            <div class="eyebrow" id="dash-date-label">—</div>
+            <h2 id="dash-moped-name">Simson S51</h2>
+          </div>
+        </header>
 
-  var loginEl=$("#login"), appEl=$("#app"), form=$("#loginForm"), pw=$("#pw"), err=$("#err");
-  var chosen="Florian", me=null, view=null, settingsOpen=false;
+        <div class="hero-card">
+          <div class="hero-top">
+            <div class="hero-label">Aktueller Tachostand</div>
+            <button class="btn btn-ghost btn-sm" id="btn-quick-odo" type="button">Korrigieren</button>
+          </div>
+          <div class="hero-value tabular" id="hero-odometer">0<span>km</span></div>
+          <div class="hero-meta">
+            <span id="hero-subtext">Noch keine Fahrten erfasst</span>
+            <button class="btn btn-secondary btn-sm" id="btn-backfill-quick" type="button">Nachtragen</button>
+          </div>
+        </div>
 
-  function safeGet(st,k){try{return st.getItem(k)}catch(e){return null}}
-  function safeSet(st,k,v){try{st.setItem(k,v)}catch(e){}}
-  function safeDel(st,k){try{st.removeItem(k)}catch(e){}}
+        <div class="stats-grid">
+          <div class="glass-card stat-card">
+            <div class="label">Gesamt</div>
+            <div class="value tabular" id="stat-total">0<span class="unit">km</span></div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="label">Heute</div>
+            <div class="value tabular" id="stat-today">0<span class="unit">km</span></div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="label">Diese Woche</div>
+            <div class="value tabular" id="stat-week">0<span class="unit">km</span></div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="label">Dieser Monat</div>
+            <div class="value tabular" id="stat-month">0<span class="unit">km</span></div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="label">Fahrten</div>
+            <div class="value tabular" id="stat-count">0</div>
+          </div>
+        </div>
 
-  function unb64(t){var r=atob(t),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u}
-  function tob64(u){var r="";for(var i=0;i<u.length;i++)r+=String.fromCharCode(u[i]);return btoa(r)}
-  async function deriveKey(secret,saltB64){
-    var km=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),"PBKDF2",false,["deriveKey"]);
-    return crypto.subtle.deriveKey({name:"PBKDF2",salt:unb64(saltB64),iterations:ITER,hash:"SHA-256"},km,{name:"AES-GCM",length:256},true,["decrypt"]);
-  }
-  async function decryptWith(key,blob){
-    var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(blob.i)},key,unb64(blob.c));
-    return JSON.parse(new TextDecoder().decode(pt));
-  }
+        <div class="dashboard-split">
+          <div class="glass-card">
+            <div class="card-title-row">
+              <div class="card-title">Letzte Fahrt</div>
+              <button class="btn btn-ghost btn-sm" id="btn-see-all-rides" type="button">Alle ansehen</button>
+            </div>
+            <div id="last-ride-content"></div>
+          </div>
+          <div class="glass-card">
+            <div class="card-title-row">
+              <div class="card-title">Letzte 7 Tage</div>
+            </div>
+            <div class="chart-wrapper mini" id="mini-chart-wrap">
+              <div class="chart-tooltip" id="mini-chart-tooltip"></div>
+              <svg id="mini-chart-svg" width="100%" height="100%"></svg>
+            </div>
+          </div>
+        </div>
+      </section>
 
-  function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+      <!-- RIDES -->
+      <section class="view" id="view-rides">
+        <header class="page-header">
+          <div>
+            <div class="eyebrow">Fahrtenbuch</div>
+            <h2>Fahrten</h2>
+          </div>
+          <button class="btn btn-primary btn-sm" id="rides-add-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Neue Fahrt
+          </button>
+        </header>
 
-  /* ---- Theme ---- */
-  function applyTheme(){
-    var theme = safeGet(localStorage,"barock_theme") || "orange";
-    var mode = safeGet(localStorage,"barock_mode") || "dark";
-    document.documentElement.setAttribute("data-theme", theme);
-    document.documentElement.setAttribute("data-mode", mode);
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if(meta){
-      meta.content = mode==="light" ? "#e8dfd0" : "#1b1410";
+        <div class="toolbar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" class="input" id="rides-search" placeholder="Suchen (Datum, km, Notiz…)" />
+          </div>
+          <div class="toolbar-selects">
+            <select class="select" id="rides-filter">
+              <option value="all">Alle</option>
+              <option value="today">Heute</option>
+              <option value="week">Diese Woche</option>
+              <option value="month">Dieser Monat</option>
+              <option value="year">Dieses Jahr</option>
+            </select>
+            <select class="select" id="rides-sort">
+              <option value="desc">Neueste zuerst</option>
+              <option value="asc">Älteste zuerst</option>
+            </select>
+          </div>
+        </div>
+        <div style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;" id="rides-count-label">0 Einträge</div>
+        <div class="rides-list" id="rides-list"></div>
+      </section>
+
+      <!-- STATS -->
+      <section class="view" id="view-stats">
+        <header class="page-header">
+          <div>
+            <div class="eyebrow">Auswertung</div>
+            <h2>Statistiken</h2>
+          </div>
+        </header>
+
+        <div class="kpi-grid">
+          <div class="glass-card stat-card">
+            <div class="label">Ø pro Fahrt</div>
+            <div class="value tabular" id="kpi-avg-ride">0<span class="unit">km</span></div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="label">Längste Fahrt</div>
+            <div class="value tabular" id="kpi-longest">0<span class="unit">km</span></div>
+            <div style="font-size:11px;color:var(--text-tertiary);margin-top:4px;" id="kpi-longest-date">—</div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="label">Gesamtstrecke</div>
+            <div class="value tabular" id="kpi-total">0<span class="unit">km</span></div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="label">Ø pro Woche</div>
+            <div class="value tabular" id="kpi-avg-week">0<span class="unit">km</span></div>
+          </div>
+        </div>
+
+        <div class="glass-card" style="margin-bottom:16px;">
+          <div class="card-title-row">
+            <div class="card-title">Gefahrene Kilometer</div>
+            <div class="segmented" id="chart-period-tabs" role="tablist">
+              <button class="seg-btn active" data-period="day" type="button">Tag</button>
+              <button class="seg-btn" data-period="week" type="button">Woche</button>
+              <button class="seg-btn" data-period="month" type="button">Monat</button>
+              <button class="seg-btn" data-period="year" type="button">Jahr</button>
+            </div>
+          </div>
+          <div class="chart-wrapper" id="main-bar-wrap">
+            <div class="chart-tooltip" id="main-bar-tooltip"></div>
+            <svg id="main-bar-svg" width="100%" height="100%"></svg>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-title-row">
+            <div class="card-title">Kilometerstand-Verlauf</div>
+            <span style="font-size:12px;color:var(--text-secondary);">Kumulativ / Tacho</span>
+          </div>
+          <div class="chart-wrapper" id="line-chart-wrap">
+            <div class="chart-tooltip" id="line-chart-tooltip"></div>
+            <svg id="line-chart-svg" width="100%" height="100%"></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" id="view-settings">
+        <header class="page-header">
+          <div>
+            <div class="eyebrow">Konfiguration & Daten</div>
+            <h2>Einstellungen</h2>
+          </div>
+        </header>
+
+        <div class="settings-stack">
+          <div class="glass-card">
+            <div class="card-title" style="margin-bottom:8px;">Moped & Tacho</div>
+            <div class="setting-row" style="flex-wrap:wrap;">
+              <div class="setting-info">
+                <h4>Moped-Bezeichnung</h4>
+                <p>Wird auf dem Dashboard und in der Sidebar angezeigt.</p>
+              </div>
+              <div style="display:flex;gap:8px;width:100%;max-width:300px;">
+                <input type="text" class="input" id="setting-moped-name" placeholder="z.B. Simson S51" />
+                <button class="btn btn-primary btn-sm" id="btn-save-moped-name" type="button">Speichern</button>
+              </div>
+            </div>
+            <div class="setting-row" style="flex-wrap:wrap;">
+              <div class="setting-info">
+                <h4>Aktueller Kilometerstand (Basis)</h4>
+                <p>Manuelle Korrektur des Tachostands ohne Fahrt-Eintrag.</p>
+              </div>
+              <div style="display:flex;gap:8px;width:100%;max-width:300px;">
+                <input type="number" class="input tabular" id="setting-base-odo" min="0" step="1" />
+                <button class="btn btn-secondary btn-sm" id="btn-save-base-odo" type="button">Setzen</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-title" style="margin-bottom:4px;">Design & Farbmotive</div>
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:10px;">
+              Wähle eines von 10 Hintergrund-Farbmotiven mit Farbverlauf sowie deine persönliche Button- & Akzentfarbe.
+            </p>
+            <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-top:14px;">Hintergrund-Farbmotiv</div>
+            <div class="theme-grid" id="theme-grid"></div>
+            <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-top:18px;">Button- & Akzentfarbe</div>
+            <div class="accent-row" id="accent-row">
+              <label class="color-picker-wrap" title="Freie Farbe wählen">
+                <input type="color" id="custom-accent-picker" value="#0a84ff" />
+                <span>Frei</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-title" style="margin-bottom:8px;">Daten-Management</div>
+            <div class="setting-row" style="flex-wrap:wrap;">
+              <div class="setting-info">
+                <h4>Daten exportieren (JSON)</h4>
+                <p>Lädt alle Fahrten und Einstellungen als Sicherungsdatei herunter.</p>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="btn-export-json" type="button">Exportieren</button>
+            </div>
+            <div class="setting-row" style="flex-wrap:wrap;">
+              <div class="setting-info">
+                <h4>Daten importieren (JSON)</h4>
+                <p>Stellt eine vorherige Sicherungsdatei wieder her.</p>
+              </div>
+              <input type="file" id="import-file-input" accept="application/json,.json" hidden />
+              <button class="btn btn-secondary btn-sm" id="btn-import-json" type="button">Importieren</button>
+            </div>
+            <div class="setting-row" style="flex-wrap:wrap;">
+              <div class="setting-info">
+                <h4 style="color:var(--danger);">Alle Daten zurücksetzen</h4>
+                <p>Löscht unwiderruflich alle gespeicherten Fahrten und Einstellungen.</p>
+              </div>
+              <button class="btn btn-danger btn-sm" id="btn-reset-all" type="button">Zurücksetzen</button>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-title" style="margin-bottom:8px;">App-Info</div>
+            <div class="setting-row">
+              <div class="setting-info"><h4>Version</h4></div>
+              <span class="tabular" style="color:var(--text-secondary);font-size:14px;font-weight:600;">V1.1.1</span>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><h4>Gespeicherte Fahrten</h4></div>
+              <span class="tabular" id="info-rides-count" style="color:var(--text-secondary);font-size:14px;">0</span>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><h4>LocalStorage-Verbrauch</h4></div>
+              <span class="tabular" id="info-storage-size" style="color:var(--text-secondary);font-size:14px;">0 KB</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Mobile Navigation">
+      <button class="bnav-btn active" data-view="dashboard" type="button">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+        Start
+      </button>
+      <button class="bnav-btn" data-view="rides" type="button">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+        Fahrten
+      </button>
+      <button class="bnav-add" id="mobile-add-btn" aria-label="Fahrt erfassen" type="button">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <button class="bnav-btn" data-view="stats" type="button">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Statistik
+      </button>
+      <button class="bnav-btn" data-view="settings" type="button">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Mehr
+      </button>
+    </nav>
+  </div>
+
+  <!-- RIDE MODAL -->
+  <div class="modal-backdrop" id="ride-modal" role="dialog" aria-modal="true" aria-labelledby="ride-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="ride-modal-title">Fahrt erfassen</h3>
+        <button class="icon-close" data-close="ride-modal" aria-label="Schließen" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="segmented" id="ride-mode-toggle" style="margin-bottom:14px;width:100%;">
+        <button class="seg-btn active" data-mode="current" type="button" style="flex:1;">Aktuell</button>
+        <button class="seg-btn" data-mode="backfill" type="button" style="flex:1;">Nachtragen</button>
+      </div>
+      <div class="alert-box" id="ride-validation-alert"></div>
+      <form id="ride-form">
+        <input type="hidden" id="ride-edit-id" value="" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="ride-date">Datum</label>
+            <input type="date" class="input" id="ride-date" required />
+          </div>
+          <div class="form-group">
+            <label for="ride-time">Uhrzeit (optional)</label>
+            <input type="time" class="input" id="ride-time" />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="ride-start">Start (km)</label>
+            <input type="number" class="input tabular" id="ride-start" min="0" step="1" required />
+          </div>
+          <div class="form-group">
+            <label for="ride-end">Ende (km)</label>
+            <input type="number" class="input tabular" id="ride-end" min="0" step="1" required />
+          </div>
+        </div>
+        <div class="live-distance-box" id="live-distance-box">
+          <span style="font-size:13px;color:var(--text-secondary);">Gefahrene Strecke</span>
+          <strong class="tabular" id="live-distance-value">— km</strong>
+        </div>
+        <div class="form-group">
+          <label for="ride-note">Notiz (optional)</label>
+          <textarea class="input textarea" id="ride-note" rows="2" placeholder="z.B. Tour nach …" style="resize:vertical;"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="ride-modal">Abbrechen</button>
+          <button type="submit" class="btn btn-primary" id="ride-submit-btn">Speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true">
+    <div class="modal-sheet" style="max-width:400px;">
+      <div class="modal-header">
+        <h3 id="confirm-title">Bestätigung</h3>
+        <button class="icon-close" data-close="confirm-modal" aria-label="Schließen" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p id="confirm-message" style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;line-height:1.5;"></p>
+      <div class="form-group" id="confirm-input-wrap" style="display:none;">
+        <label for="confirm-input" id="confirm-input-label">Zur Bestätigung eintippen:</label>
+        <input type="text" class="input" id="confirm-input" autocomplete="off" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close="confirm-modal">Abbrechen</button>
+        <button type="button" class="btn btn-danger-solid" id="confirm-ok-btn">Bestätigen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ODO MODAL -->
+  <div class="modal-backdrop" id="odo-modal" role="dialog" aria-modal="true">
+    <div class="modal-sheet" style="max-width:380px;">
+      <div class="modal-header">
+        <h3>Tacho korrigieren</h3>
+        <button class="icon-close" data-close="odo-modal" aria-label="Schließen" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">
+        Setzt den Basis-Kilometerstand. Wenn Fahrten einen höheren Endstand haben, gilt weiterhin der höchste Wert.
+      </p>
+      <div class="form-group">
+        <label for="quick-odo-input">Neuer Tachostand (km)</label>
+        <input type="number" class="input tabular" id="quick-odo-input" min="0" step="1" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close="odo-modal">Abbrechen</button>
+        <button type="button" class="btn btn-primary" id="btn-quick-odo-save">Übernehmen</button>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /app-shell-wrap -->
+  <script>
+  (() => {
+    'use strict';
+    const STORAGE_KEY = 'simson_tracker_v1_1_1';
+    const ENC_STORAGE_KEY = 'simson_tracker_v1_1_1_enc';
+    const BG_THEMES = [
+      { id: 'obsidian', name: 'Obsidian Night', mode: 'dark', primary: '#05050a', secondary: '#0c0e16', g1: 'rgba(10,132,255,0.72)', g2: 'rgba(94,92,230,0.55)', swatch: 'linear-gradient(135deg, #05050a 0%, #1a2a5c 40%, #0a84ff 100%)' },
+      { id: 'simson-neon', name: 'Simson Neon', mode: 'dark', primary: '#0a0610', secondary: '#140a1c', g1: 'rgba(255,40,120,0.75)', g2: 'rgba(40,255,180,0.55)', swatch: 'linear-gradient(135deg, #0a0610 0%, #ff2d78 45%, #2dffb4 100%)' },
+      { id: 'midnight-ocean', name: 'Midnight Ocean', mode: 'dark', primary: '#020c18', secondary: '#061828', g1: 'rgba(0,180,255,0.70)', g2: 'rgba(0,255,220,0.50)', swatch: 'linear-gradient(135deg, #020c18 0%, #0066aa 40%, #00f0ff 100%)' },
+      { id: 'aurora', name: 'Aurora Borealis', mode: 'dark', primary: '#04140e', secondary: '#0a2018', g1: 'rgba(0,230,140,0.70)', g2: 'rgba(160,80,255,0.60)', swatch: 'linear-gradient(135deg, #04140e 0%, #00c878 40%, #9b5cff 100%)' },
+      { id: 'sunset', name: 'Sunset Drive', mode: 'dark', primary: '#140606', secondary: '#220e0c', g1: 'rgba(255,70,40,0.75)', g2: 'rgba(255,180,0,0.55)', swatch: 'linear-gradient(135deg, #140606 0%, #ff3d1f 40%, #ffc300 100%)' },
+      { id: 'cyber-grape', name: 'Cyber Grape', mode: 'dark', primary: '#0e0518', secondary: '#1a0a28', g1: 'rgba(200,60,255,0.72)', g2: 'rgba(255,40,100,0.55)', swatch: 'linear-gradient(135deg, #0e0518 0%, #9b30ff 40%, #ff2d6a 100%)' },
+      { id: 'forest-mist', name: 'Forest Mist', mode: 'dark', primary: '#06140a', secondary: '#0c2012', g1: 'rgba(40,220,100,0.65)', g2: 'rgba(120,230,180,0.45)', swatch: 'linear-gradient(135deg, #06140a 0%, #1a8a4a 40%, #6dffb0 100%)' },
+      { id: 'titanium', name: 'Titanium Silver', mode: 'dark', primary: '#101114', secondary: '#1a1c22', g1: 'rgba(180,190,210,0.50)', g2: 'rgba(100,110,130,0.40)', swatch: 'linear-gradient(135deg, #101114 0%, #4a4e58 45%, #c0c5d0 100%)' },
+      { id: 'frost-light', name: 'Frost Light', mode: 'light', primary: '#e8ecf5', secondary: '#ffffff', g1: 'rgba(0,122,255,0.40)', g2: 'rgba(88,86,214,0.32)', swatch: 'linear-gradient(135deg, #e8ecf5 0%, #a8c8ff 50%, #ffffff 100%)' },
+      { id: 'rose-quartz', name: 'Rose Quartz', mode: 'dark', primary: '#16080e', secondary: '#241018', g1: 'rgba(255,50,100,0.70)', g2: 'rgba(255,150,170,0.50)', swatch: 'linear-gradient(135deg, #16080e 0%, #c01a4a 40%, #ff9aab 100%)' }
+    ];
+    const ACCENT_PRESETS = [
+      { name: 'Apple Blau', color: '#0a84ff', color2: '#5e5ce6' },
+      { name: 'Simson Pink', color: '#ff377a', color2: '#ff6b9d' },
+      { name: 'Smaragd', color: '#30d158', color2: '#00c7be' },
+      { name: 'Orange', color: '#ff9f0a', color2: '#ff6b00' },
+      { name: 'Violett', color: '#bf5af2', color2: '#5e5ce6' },
+      { name: 'Cyan', color: '#32ade6', color2: '#0a84ff' },
+      { name: 'Rot', color: '#ff453a', color2: '#ff6482' },
+      { name: 'Gold', color: '#ffd60a', color2: '#ff9f0a' }
+    ];
+    const DEFAULT_STATE = {
+      mopedName: 'Simson S51',
+      baseOdometer: 0,
+      themeId: 'simson-neon',
+      accentColor: '#0a84ff',
+      accentColor2: '#5e5ce6',
+      rides: []
+    };
+
+    /* ===== CRYPTO / PIN (SHA-256 + AES-GCM) ===== */
+    const PIN_LENGTH = 4;
+    // SHA-256("5258") — used for quick verify; data is AES-GCM encrypted with PBKDF2-derived key
+    const EXPECTED_PIN_HASH = '0e5cf35a8fa687533c1d200ea235033dc40ae059a9aeb0b4eee7db87b403f0e3';
+    const PBKDF2_ITERATIONS = 120000;
+    const PBKDF2_SALT = new TextEncoder().encode('simson-tracker-v1.1.1-salt-v1');
+
+    let cryptoKey = null; // CryptoKey after unlock
+    let pinBuffer = '';
+    let lockBusy = false;
+
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
-  }
-  applyTheme();
 
-  /* ---- Login UI ---- */
-  $$(".who button").forEach(function(b){
-    b.addEventListener("click",function(){
-      chosen=b.dataset.who;
-      $$(".who button").forEach(function(x){var on=x===b;x.classList.toggle("active",on);x.setAttribute("aria-checked",on)});
-    });
-  });
-  $("#eye").addEventListener("click",function(){
-    pw.type = pw.type==="password" ? "text" : "password";
-  });
-
-  function setMode(){
-    var school = chosen==="Schule";
-    pw.placeholder = school ? "6-stelliger Code" : "Dein Passwort";
-    pw.setAttribute("aria-label", school ? "Code" : "Passwort");
-    pw.type = school ? "password" : "password";
-    pw.inputMode = school ? "numeric" : "text";
-    pw.value=""; err.textContent="";
-  }
-  $$(".who button").forEach(function(x){x.addEventListener("click",setMode)});
-
-  form.addEventListener("submit",async function(e){
-    e.preventDefault();
-    err.textContent="";
-    if(!window.crypto || !crypto.subtle){
-      err.textContent="Dein Browser unterstützt die Anmeldung hier nicht. Bitte öffne die Seite über https.";
-      return;
+    async function deriveKey(pin) {
+      const baseKey = await crypto.subtle.importKey(
+        'raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']
+      );
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: PBKDF2_SALT, iterations: PBKDF2_ITERATIONS, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
     }
-    var btn=form.querySelector(".btn-primary"); btn.disabled=true;
-    try{
-      var key=await deriveKey(pw.value,ENC[chosen].s);
-      var data=await decryptWith(key,ENC[chosen]);
-      var raw=tob64(new Uint8Array(await crypto.subtle.exportKey("raw",key)));
-      safeSet(sessionStorage,"barock_key",raw);
-      safeSet(sessionStorage,"barock_user",chosen);
-      pw.value="";
-      showApp(chosen,data);
-    }catch(ex){
-      err.textContent = chosen==="Schule"
-        ? "Falscher Code. Bitte überprüfe deine Eingabe und versuche es noch einmal."
-        : "Falsches Passwort für diesen Namen. Bitte überprüfe Namen und Passwort und versuche es noch einmal.";
-      form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
-      pw.select();
+
+    async function encryptPayload(obj, key) {
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const plain = new TextEncoder().encode(JSON.stringify(obj));
+      const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plain);
+      const combined = new Uint8Array(iv.length + cipher.byteLength);
+      combined.set(iv, 0);
+      combined.set(new Uint8Array(cipher), iv.length);
+      let bin = '';
+      combined.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin);
     }
-    btn.disabled=false;
-  });
 
-  /* ---- App ---- */
-  function showApp(user,data){
-    P=data; me=user; view=user;
-    loginEl.hidden=true;
-    appEl.hidden=false;
-    if(user==="Schule"){renderSchool()}else{render()}
-    window.scrollTo(0,0);
-  }
+    async function decryptPayload(b64, key) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const iv = bytes.slice(0, 12);
+      const data = bytes.slice(12);
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data);
+      return JSON.parse(new TextDecoder().decode(plain));
+    }
 
-  function logout(){
-    safeDel(sessionStorage,"barock_key");
-    safeDel(sessionStorage,"barock_user");
-    P=null;
-    appEl.hidden=true; appEl.innerHTML="";
-    loginEl.hidden=false;
-    me=null; view=null; settingsOpen=false;
-    err.textContent="";
-    pw.value="";
-  }
-
-  function renderSchool(){
-    appEl.innerHTML='<div class="glass topbar" style="margin-bottom:24px">'
-      +'<div class="brand">🎭 Barock</div>'
-      +'<div class="topbar-right">'
-      +  '<button class="settings-btn" id="settingsBtn" aria-label="Einstellungen">⚙️</button>'
-      +  '<button class="logout" id="logout">🔒 Abmelden</button>'
-      +'</div></div>'
-      +'<div class="school">'
-      +'<a class="btn btn-ppt" href="'+P.ppt+'" target="_blank" rel="noopener noreferrer">📊 PowerPoint öffnen</a>'
-      +'<a class="btn btn-quiz" href="'+P.quiz+'" target="_blank" rel="noopener noreferrer">🎯 Quiz öffnen</a>'
-      +'<button class="btn btn-sol" id="btnSol">✅ Quiz-Lösungen anzeigen</button>'
-      +'</div>';
-    $("#logout").addEventListener("click",logout);
-    $("#settingsBtn").addEventListener("click",toggleSettings);
-    $("#btnSol").addEventListener("click",function(){renderSolutions(true)});
-  }
-
-  function renderSettingsHTML(){
-    var theme = safeGet(localStorage,"barock_theme") || "orange";
-    var mode = safeGet(localStorage,"barock_mode") || "dark";
-    return '<div class="glass settings-panel" id="settingsPanel">'
-      +'<h4>⚙️ Einstellungen</h4>'
-      +'<div class="settings-meta">'
-      +'<div><strong>Website hosted by</strong> GitHub</div>'
-      +'<div><strong>Owner:</strong> sxschx28</div>'
-      +'<div><strong>Website Version:</strong> '+VERSION+'</div>'
-      +'</div>'
-      +'<h4 style="margin-top:4px">Farbe</h4>'
-      +'<div class="color-row">'
-      +  ['orange','blue','teal','purple','wine'].map(function(t){
-          return '<button class="color-swatch '+(theme===t?'active':'')+'" data-t="'+t+'" title="'+t+'" aria-label="'+t+'"></button>';
-        }).join("")
-      +'</div>'
-      +'<h4>Darstellung</h4>'
-      +'<div class="mode-row">'
-      +  '<button class="mode-btn '+(mode==="dark"?"active":"")+'" data-mode="dark">🌙 Dunkel</button>'
-      +  '<button class="mode-btn '+(mode==="light"?"active":"")+'" data-mode="light">☀️ Hell</button>'
-      +'</div>'
-      +'</div>';
-  }
-
-  function bindSettings(){
-    var panel = $("#settingsPanel");
-    if(!panel) return;
-    $$(".color-swatch",panel).forEach(function(b){
-      b.addEventListener("click",function(){
-        safeSet(localStorage,"barock_theme",b.dataset.t);
-        applyTheme();
-        $$(".color-swatch",panel).forEach(function(x){x.classList.toggle("active",x===b)});
+    function updatePinDots(err = false) {
+      const dots = document.querySelectorAll('#pin-dots .dot');
+      dots.forEach((d, i) => {
+        d.classList.remove('filled', 'error');
+        if (err) d.classList.add('error');
+        else if (i < pinBuffer.length) d.classList.add('filled');
       });
-    });
-    $$(".mode-btn",panel).forEach(function(b){
-      b.addEventListener("click",function(){
-        safeSet(localStorage,"barock_mode",b.dataset.mode);
-        applyTheme();
-        $$(".mode-btn",panel).forEach(function(x){x.classList.toggle("active",x===b)});
-      });
-    });
-  }
-
-  function toggleSettings(){
-    settingsOpen = !settingsOpen;
-    var existing = $("#settingsPanel");
-    if(settingsOpen){
-      if(!existing){
-        appEl.insertAdjacentHTML("beforeend", renderSettingsHTML());
-        bindSettings();
-      }
-    }else{
-      if(existing) existing.remove();
-    }
-  }
-
-  function render(){
-    var topics = P.data[view];
-    var total = topics.reduce(function(a,t){return a+t.points.length+(t.werk?t.werk.points.length:0)},0);
-    var mine = view===me;
-
-    var html = '';
-    html += '<div class="glass topbar">'
-      +'<div class="brand">🎭 Barock</div>'
-      +'<div class="tabs" role="tablist">'
-      +  '<button role="tab" data-view="Florian" class="'+(view==="Florian"?"active":"")+'" aria-selected="'+(view==="Florian")+'">Florian</button>'
-      +  '<button role="tab" data-view="Sascha" class="'+(view==="Sascha"?"active":"")+'" aria-selected="'+(view==="Sascha")+'">Sascha</button>'
-      +'</div>'
-      +'<div class="topbar-right">'
-      +  '<button class="settings-btn" id="settingsBtn" aria-label="Einstellungen">⚙️</button>'
-      +  '<button class="logout" id="logout">🔒 Abmelden</button>'
-      +'</div>'
-      +'</div>';
-
-    if(mine){
-      html += '<section class="glass hero">'
-        +'<h2>Hallo '+esc(me)+'! 👋 Willkommen auf unserer Barock-Seite.</h2>'
-        +'<p>Hier findest du deine Themen, deine Stichpunkte und den direkten Zugriff auf unsere Präsentation und unser Quiz.</p>'
-        +'<div class="actions">'
-        +  '<a class="btn btn-ppt" id="ppt" href="'+P.ppt+'" target="_blank" rel="noopener noreferrer">📊 PowerPoint öffnen</a>'
-        +  '<a class="btn btn-quiz" id="quiz" href="'+P.quiz+'" target="_blank" rel="noopener noreferrer">🎯 Zum Quiz</a>'
-        +  '<button class="btn btn-sol" id="btnSol">✅ Quiz-Lösungen</button>'
-        +'</div>'
-        +'<div class="quizpw">🔑 Passwort für das Quiz: <code>'+esc(P.quizPw)+'</code><small>Das Quiz hat ein eigenes Login – dieses Passwort gilt für beide.</small></div>';
-      if(P.adminInfo && P.adminInfo.length){
-        html += '<div class="admin-box"><div class="label">ℹ️ Infos vom Owner / Administrator</div><ul>'
-          + P.adminInfo.map(function(line){return '<li>'+esc(line)+'</li>'}).join("")
-          +'</ul></div>';
-      }
-      html += '</section>';
     }
 
-    html += '<section class="dash">'
-      +'<div class="glass stat"><div class="label">Bereich</div><div class="value">'+esc(view)+'</div></div>'
-      +'<div class="glass stat"><div class="label">Themen · Stichpunkte</div><div class="value">'+topics.length+' · '+total+'</div></div>'
-      +'<div class="glass stat"><div class="label">Folien</div><div class="value">'+topics.map(function(t){return t.n}).join(", ")+'</div></div>'
-      +'</section>';
+    function showPinError(msg) {
+      const el = document.getElementById('pin-error');
+      el.textContent = msg;
+      el.classList.add('show');
+      updatePinDots(true);
+      setTimeout(() => {
+        el.classList.remove('show');
+        pinBuffer = '';
+        updatePinDots(false);
+        lockBusy = false;
+      }, 700);
+    }
 
-    html += '<div class="section-head"><h3>'+(mine?'Deine Themen':'Themen von '+esc(view))+'</h3>'
-      +'<button class="expand-all" id="expandAll">Alle auf-/zuklappen</button></div>';
-
-    html += '<nav class="chips" aria-label="Schnellnavigation">'
-      + topics.map(function(t){return '<button class="chip" data-go="'+t.n+'">'+t.n+' · '+esc(t.title.split(" + ")[0])+'</button>'}).join("")
-      +'</nav>';
-
-    html += '<div class="topics">'
-      + topics.map(function(t,i){
-          var b='<article class="glass topic" id="topic-'+t.n+'" data-n="'+t.n+'" style="animation-delay:'+(i*70)+'ms">'
-            +'<button class="topic-head" aria-expanded="false"><span class="num">'+t.n+'</span>'
-            +'<span class="topic-title">'+esc(t.title)+'<small>Folie '+t.n+' · '+(t.points.length+(t.werk?t.werk.points.length:0))+' Stichpunkte</small></span>'
-            +'<span class="chev">⌄</span></button>'
-            +'<div class="topic-body"><div class="topic-inner"><div class="topic-content">'
-            +'<div class="sub">Stichpunkte</div><ul class="points">'+t.points.map(function(p){return '<li>'+esc(p)+'</li>'}).join("")+'</ul>';
-          if(t.werk){
-            b+='<div class="werk"><div class="sub">'+esc(t.werk.title)+'</div><ul class="points">'+t.werk.points.map(function(p){return '<li>'+esc(p)+'</li>'}).join("")+'</ul></div>';
+    async function tryUnlock() {
+      if (lockBusy) return;
+      if (pinBuffer.length !== PIN_LENGTH) return;
+      lockBusy = true;
+      const hash = await sha256Hex(pinBuffer);
+      if (hash !== EXPECTED_PIN_HASH) {
+        showPinError('Falsche PIN');
+        return;
+      }
+      try {
+        cryptoKey = await deriveKey(pinBuffer);
+        // Load encrypted state
+        const enc = localStorage.getItem(ENC_STORAGE_KEY);
+        if (enc) {
+          try {
+            const parsed = await decryptPayload(enc, cryptoKey);
+            state = {
+              mopedName: typeof parsed.mopedName === 'string' && parsed.mopedName.trim() ? parsed.mopedName.trim() : DEFAULT_STATE.mopedName,
+              baseOdometer: Math.max(0, Math.round(Number(parsed.baseOdometer) || 0)),
+              themeId: BG_THEMES.some(t => t.id === parsed.themeId) ? parsed.themeId : DEFAULT_STATE.themeId,
+              accentColor: /^#[0-9a-fA-F]{6}$/.test(parsed.accentColor || '') ? parsed.accentColor : DEFAULT_STATE.accentColor,
+              accentColor2: /^#[0-9a-fA-F]{6}$/.test(parsed.accentColor2 || '') ? parsed.accentColor2 : DEFAULT_STATE.accentColor2,
+              rides: Array.isArray(parsed.rides) ? parsed.rides.map(normalizeRide).filter(Boolean) : []
+            };
+          } catch {
+            // Corrupt or wrong key edge-case
+            state = { ...DEFAULT_STATE, rides: [] };
           }
-          b+='<div class="topic-foot"><span></span>'
-            +'<div class="nextprev">'
-            +(i>0?'<button data-go="'+topics[i-1].n+'">← Zurück</button>':'')
-            +(i<topics.length-1?'<button data-go="'+topics[i+1].n+'">Weiter →</button>':'')
-            +'</div></div>'
-            +'</div></div></div></article>';
-          return b;
-        }).join("")
-      +'</div>';
+        } else {
+          // Migrate plaintext legacy if present
+          const legacy = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('simson_tracker_v1_1');
+          if (legacy) {
+            try {
+              const parsed = JSON.parse(legacy);
+              state = {
+                mopedName: typeof parsed.mopedName === 'string' && parsed.mopedName.trim() ? parsed.mopedName.trim() : DEFAULT_STATE.mopedName,
+                baseOdometer: Math.max(0, Math.round(Number(parsed.baseOdometer) || 0)),
+                themeId: BG_THEMES.some(t => t.id === parsed.themeId) ? parsed.themeId : DEFAULT_STATE.themeId,
+                accentColor: /^#[0-9a-fA-F]{6}$/.test(parsed.accentColor || '') ? parsed.accentColor : DEFAULT_STATE.accentColor,
+                accentColor2: /^#[0-9a-fA-F]{6}$/.test(parsed.accentColor2 || '') ? parsed.accentColor2 : DEFAULT_STATE.accentColor2,
+                rides: Array.isArray(parsed.rides) ? parsed.rides.map(normalizeRide).filter(Boolean) : []
+              };
+              await saveState();
+              localStorage.removeItem(STORAGE_KEY);
+              localStorage.removeItem('simson_tracker_v1_1');
+            } catch {
+              state = { ...DEFAULT_STATE, rides: [] };
+            }
+          } else {
+            state = { ...DEFAULT_STATE, rides: [] };
+          }
+        }
+        document.getElementById('lock-screen').classList.add('unlocked');
+        document.getElementById('app-shell-wrap').classList.add('ready');
+        pinBuffer = '';
+        updatePinDots(false);
+        buildAppearanceControls();
+        applyAppearance();
+        renderAll();
+        lockBusy = false;
+      } catch (err) {
+        console.error(err);
+        showPinError('Fehler beim Entsperren');
+      }
+    }
 
-    html += '<footer>Barock-Präsentation · Florian &amp; Sascha · v'+VERSION+'</footer>';
-    appEl.innerHTML = html;
-    bind();
-  }
+    function onPinDigit(d) {
+      if (lockBusy) return;
+      if (pinBuffer.length >= PIN_LENGTH) return;
+      pinBuffer += d;
+      updatePinDots(false);
+      if (pinBuffer.length === PIN_LENGTH) {
+        setTimeout(tryUnlock, 80);
+      }
+    }
+    function onPinDelete() {
+      if (lockBusy) return;
+      pinBuffer = pinBuffer.slice(0, -1);
+      updatePinDots(false);
+      document.getElementById('pin-error').classList.remove('show');
+    }
 
-  function renderSolutions(fromSchool){
-    var html = '<div class="glass topbar">'
-      +'<div class="brand">🎭 Barock</div>'
-      +'<div class="topbar-right">'
-      +  '<button class="settings-btn" id="settingsBtn" aria-label="Einstellungen">⚙️</button>'
-      +  '<button class="logout" id="logout">🔒 Abmelden</button>'
-      +'</div></div>';
-
-    html += '<section class="glass hero">'
-      +'<h2>✅ Quiz-Lösungen</h2>'
-      +'<p>Hier findest du die richtigen Antworten zum Barock-Quiz.</p>'
-      +'<div class="actions"><button class="btn btn-primary" id="backBtn" style="width:auto">← Zurück</button></div>'
-      +'</section>';
-
-    html += '<div class="sol-list">'
-      + SOLUTIONS.map(function(s){
-          return '<div class="glass sol-item"><div class="q"><span class="nr">'+s.nr+'</span>'+esc(s.q)+'</div><div class="a">✓ '+esc(s.a)+'</div></div>';
-        }).join("")
-      +'</div>';
-
-    html += '<footer>Barock-Präsentation · Florian &amp; Sascha · v'+VERSION+'</footer>';
-    appEl.innerHTML = html;
-    $("#logout").addEventListener("click",logout);
-    $("#settingsBtn").addEventListener("click",toggleSettings);
-    $("#backBtn").addEventListener("click",function(){
-      if(fromSchool || me==="Schule") renderSchool();
-      else render();
+    // Pin pad events (buttons only — no text input, no system keyboard)
+    document.getElementById('pin-pad').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pin-key');
+      if (!btn) return;
+      if (btn.dataset.digit !== undefined) onPinDigit(btn.dataset.digit);
+      if (btn.dataset.action === 'del') onPinDelete();
     });
-  }
+    // Prevent long-press context menus on mobile
+    document.getElementById('pin-pad').addEventListener('contextmenu', e => e.preventDefault());
 
-  function openTopic(n){
-    var el=$("#topic-"+n); if(!el) return;
-    el.classList.add("open");
-    $(".topic-head",el).setAttribute("aria-expanded","true");
-    el.scrollIntoView({behavior:"smooth",block:"start"});
-  }
 
-  function bind(){
-    $("#logout").addEventListener("click",logout);
-    $("#settingsBtn").addEventListener("click",toggleSettings);
-    if($("#btnSol")) $("#btnSol").addEventListener("click",function(){renderSolutions(false)});
-    $$(".tabs button").forEach(function(b){b.addEventListener("click",function(){view=b.dataset.view;render();window.scrollTo({top:0,behavior:"smooth"})})});
-    $$(".topic-head").forEach(function(h){
-      h.addEventListener("click",function(){
-        var t=h.closest(".topic"); var o=t.classList.toggle("open");
-        h.setAttribute("aria-expanded",o);
+    const nf = new Intl.NumberFormat('de-DE');
+    const nfDec = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 });
+    const fmtKm = (n) => nf.format(Math.round(Number(n) || 0));
+
+    let state = { ...DEFAULT_STATE, rides: [] };
+    let currentView = 'dashboard';
+    let currentChartPeriod = 'day';
+    let rideModalMode = 'current';
+    let allowConsistencyOverride = false;
+    let confirmCallback = null;
+
+    function generateId() {
+      return 'r_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    }
+    function getTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+    function getISOFromDate(d) {
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+    function parseISODate(iso) {
+      const [y,m,d] = iso.split('-').map(Number);
+      return new Date(y, m-1, d);
+    }
+    function getStartOfWeek(date) {
+      const d = new Date(date);
+      const day = d.getDay() || 7;
+      d.setDate(d.getDate() - day + 1);
+      d.setHours(0,0,0,0);
+      return d;
+    }
+    function formatDateDE(iso) {
+      try { return parseISODate(iso).toLocaleDateString('de-DE', { day:'2-digit', month:'2-digit', year:'numeric' }); }
+      catch { return iso; }
+    }
+    function formatDateLongDE(date) {
+      return date.toLocaleDateString('de-DE', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    }
+    function sortRidesChrono(arr, asc = true) {
+      return [...arr].sort((a,b) => {
+        const ka = `${a.date}T${a.time || '00:00'}`;
+        const kb = `${b.date}T${b.time || '00:00'}`;
+        return asc ? ka.localeCompare(kb) : kb.localeCompare(ka);
+      });
+    }
+    function normalizeRide(r) {
+      if (!r || typeof r !== 'object') return null;
+      const startKm = Math.round(Number(r.startKm));
+      const endKm = Math.round(Number(r.endKm));
+      if (!Number.isFinite(startKm) || !Number.isFinite(endKm) || endKm < startKm) return null;
+      return {
+        id: r.id || generateId(),
+        date: typeof r.date === 'string' ? r.date : getTodayISO(),
+        time: typeof r.time === 'string' ? r.time : '',
+        startKm, endKm,
+        distance: endKm - startKm,
+        note: typeof r.note === 'string' ? r.note : ''
+      };
+    }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_STATE, rides: [] };
+        const parsed = JSON.parse(raw);
+        const themeId = BG_THEMES.some(t => t.id === parsed.themeId) ? parsed.themeId : DEFAULT_STATE.themeId;
+        return {
+          mopedName: typeof parsed.mopedName === 'string' && parsed.mopedName.trim() ? parsed.mopedName.trim() : DEFAULT_STATE.mopedName,
+          baseOdometer: Math.max(0, Math.round(Number(parsed.baseOdometer) || 0)),
+          themeId,
+          accentColor: /^#[0-9a-fA-F]{6}$/.test(parsed.accentColor || '') ? parsed.accentColor : DEFAULT_STATE.accentColor,
+          accentColor2: /^#[0-9a-fA-F]{6}$/.test(parsed.accentColor2 || '') ? parsed.accentColor2 : DEFAULT_STATE.accentColor2,
+          rides: Array.isArray(parsed.rides) ? parsed.rides.map(normalizeRide).filter(Boolean) : []
+        };
+      } catch {
+        return { ...DEFAULT_STATE, rides: [] };
+      }
+    }
+    async function saveState() {
+      if (!cryptoKey) return; // never write plaintext
+      try {
+        const payload = await encryptPayload(state, cryptoKey);
+        localStorage.setItem(ENC_STORAGE_KEY, payload);
+        // remove any leftover plaintext
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem('simson_tracker_v1_1');
+      } catch (err) {
+        console.error('Encrypt save failed', err);
+        showToast('Speichern fehlgeschlagen', 'error');
+      }
+    }
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#','');
+      const r = parseInt(clean.slice(0,2),16)||10;
+      const g = parseInt(clean.slice(2,4),16)||132;
+      const b = parseInt(clean.slice(4,6),16)||255;
+      return `rgba(${r},${g},${b},${alpha})`;
+    }
+    function applyAppearance() {
+      const theme = BG_THEMES.find(t => t.id === state.themeId) || BG_THEMES[0];
+      const root = document.documentElement;
+      root.setAttribute('data-theme', theme.mode);
+      root.style.setProperty('--bg-primary', theme.primary);
+      root.style.setProperty('--bg-secondary', theme.secondary);
+      root.style.setProperty('--bg-gradient-1', theme.g1);
+      root.style.setProperty('--bg-gradient-2', theme.g2);
+      root.style.setProperty('--accent', state.accentColor);
+      root.style.setProperty('--accent-2', state.accentColor2 || state.accentColor);
+      root.style.setProperty('--accent-glow', hexToRgba(state.accentColor, theme.mode === 'light' ? 0.24 : 0.38));
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', theme.primary);
+      const picker = document.getElementById('custom-accent-picker');
+      if (picker) picker.value = state.accentColor;
+      document.querySelectorAll('.theme-tile').forEach(el => {
+        el.classList.toggle('active', el.dataset.themeId === state.themeId);
+      });
+      document.querySelectorAll('.accent-dot').forEach(el => {
+        el.classList.toggle('active', el.dataset.color.toLowerCase() === state.accentColor.toLowerCase());
+      });
+    }
+    function buildAppearanceControls() {
+      const themeGrid = document.getElementById('theme-grid');
+      themeGrid.innerHTML = BG_THEMES.map(t => `
+        <button type="button" class="theme-tile ${t.id === state.themeId ? 'active' : ''}" data-theme-id="${t.id}">
+          <div class="theme-swatch" style="background:${t.swatch};"></div>
+          <span>${t.name}</span>
+        </button>
+      `).join('');
+      themeGrid.querySelectorAll('.theme-tile').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.themeId = btn.dataset.themeId;
+          applyAppearance();
+          saveState();
+          if (currentView === 'dashboard') renderDashboard();
+          if (currentView === 'stats') renderStats();
+        });
+      });
+      const accentRow = document.getElementById('accent-row');
+      const pickerWrap = accentRow.querySelector('.color-picker-wrap');
+      ACCENT_PRESETS.forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `accent-dot ${p.color.toLowerCase() === state.accentColor.toLowerCase() ? 'active' : ''}`;
+        btn.style.background = `linear-gradient(135deg, ${p.color}, ${p.color2})`;
+        btn.title = p.name;
+        btn.dataset.color = p.color;
+        btn.addEventListener('click', () => {
+          state.accentColor = p.color;
+          state.accentColor2 = p.color2;
+          applyAppearance();
+          saveState();
+          if (currentView === 'dashboard') renderDashboard();
+          if (currentView === 'stats') renderStats();
+        });
+        accentRow.insertBefore(btn, pickerWrap);
+      });
+      document.getElementById('custom-accent-picker').addEventListener('input', (e) => {
+        state.accentColor = e.target.value;
+        state.accentColor2 = e.target.value;
+        applyAppearance();
+        saveState();
+        if (currentView === 'dashboard') renderDashboard();
+        if (currentView === 'stats') renderStats();
+      });
+    }
+    function getCurrentOdometer() {
+      const maxRideEnd = state.rides.reduce((max, r) => Math.max(max, r.endKm), 0);
+      return Math.max(state.baseOdometer || 0, maxRideEnd);
+    }
+    function getSuggestedStartKm(dateISO, timeStr, excludeId = null) {
+      const others = sortRidesChrono(state.rides.filter(r => r.id !== excludeId), true);
+      if (others.length === 0) return state.baseOdometer || 0;
+      const targetKey = `${dateISO}T${timeStr || '23:59'}`;
+      let best = null;
+      for (const r of others) {
+        const k = `${r.date}T${r.time || '00:00'}`;
+        if (k <= targetKey) best = r; else break;
+      }
+      if (best) return best.endKm;
+      return Math.max(0, others[0].startKm);
+    }
+    function checkChronoConsistency(candidate, excludeId = null) {
+      const others = sortRidesChrono(state.rides.filter(r => r.id !== excludeId), true);
+      const key = `${candidate.date}T${candidate.time || '00:00'}`;
+      let prev = null, next = null;
+      for (const r of others) {
+        const rk = `${r.date}T${r.time || '00:00'}`;
+        if (rk <= key) prev = r;
+        else if (!next) { next = r; break; }
+      }
+      const warnings = [];
+      if (prev && candidate.startKm < prev.endKm) {
+        warnings.push(`Überschneidung mit der vorherigen Fahrt (${formatDateDE(prev.date)}: bis ${fmtKm(prev.endKm)} km). Dein Startwert (${fmtKm(candidate.startKm)} km) liegt darunter.`);
+      }
+      if (next && candidate.endKm > next.startKm) {
+        warnings.push(`Überschneidung mit der nachfolgenden Fahrt (${formatDateDE(next.date)}: ab ${fmtKm(next.startKm)} km). Dein Endwert (${fmtKm(candidate.endKm)} km) liegt darüber.`);
+      }
+      if (prev && candidate.date === prev.date && candidate.startKm === prev.startKm && candidate.endKm === prev.endKm) {
+        warnings.push(`Es existiert am ${formatDateDE(prev.date)} bereits eine identische Fahrt (${fmtKm(prev.startKm)} → ${fmtKm(prev.endKm)} km).`);
+      }
+      return warnings;
+    }
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      const icon = type === 'success'
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>'
+        : type === 'error'
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
+      toast.innerHTML = `${icon}<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        toast.style.transition = 'all 0.2s ease';
+        setTimeout(() => toast.remove(), 220);
+      }, 3000);
+    }
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function openConfirm({ title, message, okText = 'Bestätigen', requireText = null, onConfirm }) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      document.getElementById('confirm-ok-btn').textContent = okText;
+      const wrap = document.getElementById('confirm-input-wrap');
+      const input = document.getElementById('confirm-input');
+      if (requireText) {
+        wrap.style.display = 'block';
+        document.getElementById('confirm-input-label').textContent = `Zur Bestätigung "${requireText}" eintippen:`;
+        input.value = '';
+        input.dataset.required = requireText;
+      } else {
+        wrap.style.display = 'none';
+        input.dataset.required = '';
+      }
+      confirmCallback = onConfirm;
+      openModal('confirm-modal');
+    }
+    function switchView(viewName) {
+      currentView = viewName;
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(`view-${viewName}`).classList.add('active');
+      document.querySelectorAll('.nav-btn, .bnav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.view === viewName);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (viewName === 'dashboard') renderDashboard();
+      if (viewName === 'rides') renderRides();
+      if (viewName === 'stats') renderStats();
+      if (viewName === 'settings') renderSettings();
+    }
+
+    function renderDashboard() {
+      document.getElementById('dash-date-label').textContent = formatDateLongDE(new Date());
+      document.getElementById('dash-moped-name').textContent = state.mopedName;
+      document.getElementById('sidebar-moped-name').textContent = state.mopedName;
+      const mobSub = document.getElementById('mobile-moped-sub');
+      if (mobSub) mobSub.textContent = state.mopedName;
+
+      const currentOdo = getCurrentOdometer();
+      document.getElementById('hero-odometer').innerHTML = `${fmtKm(currentOdo)}<span>km</span>`;
+
+      const todayISO = getTodayISO();
+      const now = new Date();
+      const weekStart = getStartOfWeek(now);
+      const monthPrefix = todayISO.slice(0, 7);
+
+      let total = 0, today = 0, week = 0, month = 0;
+      for (const r of state.rides) {
+        total += r.distance;
+        if (r.date === todayISO) today += r.distance;
+        if (parseISODate(r.date) >= weekStart) week += r.distance;
+        if (r.date.startsWith(monthPrefix)) month += r.distance;
+      }
+      document.getElementById('stat-total').innerHTML = `${fmtKm(total)}<span class="unit">km</span>`;
+      document.getElementById('stat-today').innerHTML = `${fmtKm(today)}<span class="unit">km</span>`;
+      document.getElementById('stat-week').innerHTML = `${fmtKm(week)}<span class="unit">km</span>`;
+      document.getElementById('stat-month').innerHTML = `${fmtKm(month)}<span class="unit">km</span>`;
+      document.getElementById('stat-count').textContent = fmtKm(state.rides.length);
+
+      const sortedDesc = sortRidesChrono(state.rides, false);
+      const lastRide = sortedDesc[0] || null;
+      document.getElementById('hero-subtext').textContent = lastRide
+        ? `Letzte Aktualisierung: ${formatDateDE(lastRide.date)}${lastRide.time ? ' · ' + lastRide.time + ' Uhr' : ''}`
+        : 'Noch keine Fahrten erfasst';
+
+      const lastWrap = document.getElementById('last-ride-content');
+      if (!lastRide) {
+        lastWrap.innerHTML = `
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M9 17.5h6l-2-7H8.5L5.5 14"/></svg>
+            <h4>Bereit für die erste Ausfahrt?</h4>
+            <p>Erfasse deinen aktuellen Kilometerstand, um Statistiken zu sehen.</p>
+            <button class="btn btn-primary btn-sm" id="empty-first-ride-btn" type="button">Erste Fahrt erfassen</button>
+          </div>`;
+        document.getElementById('empty-first-ride-btn').onclick = () => openRideModal('current');
+      } else {
+        lastWrap.innerHTML = `
+          <div class="last-ride-main">
+            <div>
+              <div style="font-size:17px;font-weight:700;">${formatDateDE(lastRide.date)}</div>
+              <div style="font-size:12px;color:var(--text-tertiary);">${lastRide.time ? lastRide.time + ' Uhr' : 'Keine Uhrzeit'}</div>
+            </div>
+            <span class="distance-badge tabular">+${fmtKm(lastRide.distance)} km</span>
+          </div>
+          <div class="odo-range tabular">
+            <span>${fmtKm(lastRide.startKm)} km</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            <strong style="color:var(--text-primary);">${fmtKm(lastRide.endKm)} km</strong>
+          </div>
+          ${lastRide.note ? `<div class="ride-note-box">${escapeHtml(lastRide.note)}</div>` : ''}
+        `;
+      }
+
+      const labels = [], values = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+        const iso = getISOFromDate(d);
+        const sum = state.rides.filter(r => r.date === iso).reduce((s, r) => s + r.distance, 0);
+        labels.push(d.toLocaleDateString('de-DE', { weekday: 'short' }).slice(0, 2));
+        values.push(sum);
+      }
+      renderBarChart('mini-chart-svg', 'mini-chart-tooltip', labels, values, true);
+    }
+
+    function renderRides() {
+      const searchEl = document.getElementById('rides-search');
+      const filterEl = document.getElementById('rides-filter');
+      const sortEl = document.getElementById('rides-sort');
+      const search = (searchEl?.value || '').trim().toLowerCase();
+      const filter = filterEl?.value || 'all';
+      const sort = sortEl?.value || 'desc';
+
+      const todayISO = getTodayISO();
+      const now = new Date();
+      const weekStart = getStartOfWeek(now);
+      const monthPrefix = todayISO.slice(0, 7);
+      const yearPrefix = todayISO.slice(0, 4);
+
+      let list = state.rides.filter(r => {
+        if (filter === 'today' && r.date !== todayISO) return false;
+        if (filter === 'week' && parseISODate(r.date) < weekStart) return false;
+        if (filter === 'month' && !r.date.startsWith(monthPrefix)) return false;
+        if (filter === 'year' && !r.date.startsWith(yearPrefix)) return false;
+        if (search) {
+          const hay = `${formatDateDE(r.date)} ${r.date} ${r.startKm} ${r.endKm} ${r.distance} ${r.note || ''}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+      list = sortRidesChrono(list, sort === 'asc');
+      document.getElementById('rides-count-label').textContent = `${list.length} ${list.length === 1 ? 'Eintrag' : 'Einträge'}`;
+
+      const wrap = document.getElementById('rides-list');
+      if (list.length === 0) {
+        wrap.innerHTML = `
+          <div class="glass-card empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <h4>Keine Fahrten gefunden</h4>
+            <p>Passe deine Filter an oder erfasse eine neue Fahrt.</p>
+          </div>`;
+        return;
+      }
+      wrap.innerHTML = list.map(r => `
+        <article class="glass-card ride-item">
+          <div class="ride-item-top">
+            <div class="ride-date">
+              <span>${formatDateDE(r.date)}</span>
+              ${r.time ? `<span class="ride-time">${r.time} Uhr</span>` : ''}
+            </div>
+            <span class="distance-badge tabular">+${fmtKm(r.distance)} km</span>
+          </div>
+          <div class="ride-item-mid">
+            <div class="odo-range tabular" style="margin-bottom:0;">
+              <span>${fmtKm(r.startKm)} km</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              <strong style="color:var(--text-primary);">${fmtKm(r.endKm)} km</strong>
+            </div>
+            <div class="ride-actions">
+              <button class="btn btn-secondary btn-sm" data-edit="${r.id}" type="button">Bearbeiten</button>
+              <button class="btn btn-danger btn-sm" data-delete="${r.id}" type="button">Löschen</button>
+            </div>
+          </div>
+          ${r.note ? `<div class="ride-note-box">${escapeHtml(r.note)}</div>` : ''}
+        </article>
+      `).join('');
+      wrap.querySelectorAll('[data-edit]').forEach(btn => {
+        btn.onclick = () => openRideModal('current', btn.dataset.edit);
+      });
+      wrap.querySelectorAll('[data-delete]').forEach(btn => {
+        btn.onclick = () => {
+          const ride = state.rides.find(x => x.id === btn.dataset.delete);
+          if (!ride) return;
+          openConfirm({
+            title: 'Fahrt löschen?',
+            message: `Möchtest du die Fahrt vom ${formatDateDE(ride.date)} (${fmtKm(ride.startKm)} → ${fmtKm(ride.endKm)} km) wirklich löschen?`,
+            okText: 'Löschen',
+            onConfirm: () => {
+              state.rides = state.rides.filter(x => x.id !== ride.id);
+              saveState();
+              renderAll();
+              showToast('Fahrt gelöscht', 'info');
+            }
+          });
+        };
+      });
+    }
+
+    function renderStats() {
+      const count = state.rides.length;
+      const total = state.rides.reduce((s, r) => s + r.distance, 0);
+      const avg = count ? total / count : 0;
+      let longest = null;
+      for (const r of state.rides) {
+        if (!longest || r.distance > longest.distance) longest = r;
+      }
+      const weekSet = new Set(state.rides.map(r => getISOFromDate(getStartOfWeek(parseISODate(r.date)))));
+      const avgWeek = weekSet.size ? total / weekSet.size : 0;
+
+      document.getElementById('kpi-avg-ride').innerHTML = `${nfDec.format(avg)}<span class="unit">km</span>`;
+      document.getElementById('kpi-longest').innerHTML = `${fmtKm(longest ? longest.distance : 0)}<span class="unit">km</span>`;
+      document.getElementById('kpi-longest-date').textContent = longest ? formatDateDE(longest.date) : '—';
+      document.getElementById('kpi-total').innerHTML = `${fmtKm(total)}<span class="unit">km</span>`;
+      document.getElementById('kpi-avg-week').innerHTML = `${nfDec.format(avgWeek)}<span class="unit">km</span>`;
+
+      renderPeriodBarChart();
+      renderOdometerLineChart();
+    }
+
+    function renderPeriodBarChart() {
+      const now = new Date();
+      const labels = [], values = [];
+      if (currentChartPeriod === 'day') {
+        for (let i = 13; i >= 0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+          const iso = getISOFromDate(d);
+          labels.push(`${d.getDate()}.${d.getMonth()+1}.`);
+          values.push(state.rides.filter(r => r.date === iso).reduce((s, r) => s + r.distance, 0));
+        }
+      } else if (currentChartPeriod === 'week') {
+        const thisWeekStart = getStartOfWeek(now);
+        for (let i = 7; i >= 0; i--) {
+          const ws = new Date(thisWeekStart);
+          ws.setDate(ws.getDate() - i * 7);
+          const we = new Date(ws);
+          we.setDate(we.getDate() + 6);
+          const sum = state.rides.filter(r => {
+            const rd = parseISODate(r.date);
+            return rd >= ws && rd <= we;
+          }).reduce((s, r) => s + r.distance, 0);
+          labels.push(`KW ${getISOWeek(ws)}`);
+          values.push(sum);
+        }
+      } else if (currentChartPeriod === 'month') {
+        for (let i = 11; i >= 0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+          const prefix = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+          labels.push(d.toLocaleDateString('de-DE', { month: 'short' }).replace('.',''));
+          values.push(state.rides.filter(r => r.date.startsWith(prefix)).reduce((s, r) => s + r.distance, 0));
+        }
+      } else if (currentChartPeriod === 'year') {
+        const years = [...new Set(state.rides.map(r => Number(r.date.slice(0,4))))].sort((a,b) => a-b);
+        if (years.length === 0) years.push(now.getFullYear());
+        for (const y of years) {
+          labels.push(String(y));
+          values.push(state.rides.filter(r => r.date.startsWith(String(y))).reduce((s, r) => s + r.distance, 0));
+        }
+      }
+      renderBarChart('main-bar-svg', 'main-bar-tooltip', labels, values, false);
+    }
+
+    function getISOWeek(date) {
+      const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    }
+
+    function renderBarChart(svgId, tooltipId, labels, values, compact) {
+      const svg = document.getElementById(svgId);
+      const tooltip = document.getElementById(tooltipId);
+      if (!svg || !tooltip) return;
+      const rect = svg.parentElement.getBoundingClientRect();
+      const W = Math.max(260, rect.width || 320);
+      const H = compact ? 165 : 250;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const padL = compact ? 8 : 40;
+      const padR = 10, padT = 16, padB = compact ? 24 : 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxVal = Math.max(10, ...values);
+      const gradId = `${svgId}-grad`;
+      let html = `<defs><linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${state.accentColor}" stop-opacity="1"/><stop offset="100%" stop-color="${state.accentColor2 || state.accentColor}" stop-opacity="0.72"/></linearGradient></defs>`;
+      const steps = compact ? 2 : 4;
+      for (let i = 0; i <= steps; i++) {
+        const y = padT + (plotH / steps) * i;
+        const val = Math.round(maxVal * (1 - i / steps));
+        html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-width="1"/>`;
+        if (!compact) html += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--text-tertiary)" font-size="11">${fmtKm(val)}</text>`;
+      }
+      const n = labels.length;
+      const slot = plotW / Math.max(n, 1);
+      const barW = Math.min(compact ? 26 : 38, Math.max(6, slot * 0.58));
+      labels.forEach((lbl, i) => {
+        const val = values[i];
+        const barH = Math.max(val > 0 ? 4 : 0, (val / maxVal) * plotH);
+        const x = padL + i * slot + (slot - barW) / 2;
+        const y = padT + plotH - barH;
+        const r = Math.min(6, barW / 2, barH / 2);
+        html += `<rect x="${x}" y="${y}" width="${barW}" height="${barH}" rx="${r}" fill="url(#${gradId})" style="cursor:pointer;" data-idx="${i}" data-val="${val}" data-lbl="${escapeHtml(lbl)}"/>
+          <text x="${padL + i * slot + slot / 2}" y="${H - 8}" text-anchor="middle" fill="var(--text-tertiary)" font-size="${compact ? 10 : 11}">${escapeHtml(lbl)}</text>`;
+      });
+      svg.innerHTML = html;
+      svg.querySelectorAll('rect[data-idx]').forEach(el => {
+        const show = () => {
+          const x = parseFloat(el.getAttribute('x')) + parseFloat(el.getAttribute('width')) / 2;
+          const y = parseFloat(el.getAttribute('y'));
+          tooltip.innerHTML = `${fmtKm(el.dataset.val)} km<span>${el.dataset.lbl}</span>`;
+          tooltip.style.left = `${x}px`;
+          tooltip.style.top = `${Math.max(24, y)}px`;
+          tooltip.style.opacity = '1';
+        };
+        const hide = () => { tooltip.style.opacity = '0'; };
+        el.addEventListener('mouseenter', show);
+        el.addEventListener('mouseleave', hide);
+        el.addEventListener('touchstart', show, { passive: true });
+      });
+    }
+
+    function renderOdometerLineChart() {
+      const svg = document.getElementById('line-chart-svg');
+      const tooltip = document.getElementById('line-chart-tooltip');
+      if (!svg || !tooltip) return;
+      const rect = svg.parentElement.getBoundingClientRect();
+      const W = Math.max(260, rect.width || 320);
+      const H = 250;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const sorted = sortRidesChrono(state.rides, true);
+      if (sorted.length === 0) {
+        svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--text-tertiary)" font-size="13">Noch keine Fahrten für einen Verlauf vorhanden</text>`;
+        return;
+      }
+      const points = [{ label: formatDateDE(sorted[0].date), value: sorted[0].startKm }];
+      sorted.forEach(r => points.push({ label: formatDateDE(r.date), value: r.endKm }));
+      const padL = 48, padR = 16, padT = 18, padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const minV = Math.min(...points.map(p => p.value));
+      const maxV = Math.max(minV + 10, ...points.map(p => p.value));
+      const range = maxV - minV;
+      const coords = points.map((p, i) => ({
+        x: padL + (points.length === 1 ? plotW / 2 : (i / (points.length - 1)) * plotW),
+        y: padT + plotH - ((p.value - minV) / range) * plotH,
+        ...p
+      }));
+      const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x} ${c.y}`).join(' ');
+      const areaPath = `${linePath} L ${coords[coords.length-1].x} ${padT+plotH} L ${coords[0].x} ${padT+plotH} Z`;
+      let html = `<defs><linearGradient id="line-area-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64d2ff" stop-opacity="0.35"/><stop offset="100%" stop-color="#64d2ff" stop-opacity="0.0"/></linearGradient></defs>`;
+      for (let i = 0; i <= 3; i++) {
+        const y = padT + (plotH / 3) * i;
+        const val = Math.round(maxV - (range / 3) * i);
+        html += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="var(--border)" stroke-width="1"/>`;
+        html += `<text x="${padL-8}" y="${y+4}" text-anchor="end" fill="var(--text-tertiary)" font-size="11">${fmtKm(val)}</text>`;
+      }
+      html += `<path d="${areaPath}" fill="url(#line-area-grad)"/>`;
+      html += `<path d="${linePath}" fill="none" stroke="#64d2ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+      coords.forEach(c => {
+        html += `<circle cx="${c.x}" cy="${c.y}" r="4.5" fill="var(--bg-secondary)" stroke="#64d2ff" stroke-width="2.2" style="cursor:pointer;" data-lbl="${c.label}" data-val="${c.value}"/>`;
+      });
+      svg.innerHTML = html;
+      svg.querySelectorAll('circle[data-val]').forEach(el => {
+        const show = () => {
+          tooltip.innerHTML = `${fmtKm(el.dataset.val)} km<span>${el.dataset.lbl}</span>`;
+          tooltip.style.left = `${el.getAttribute('cx')}px`;
+          tooltip.style.top = `${Math.max(24, el.getAttribute('cy'))}px`;
+          tooltip.style.opacity = '1';
+        };
+        el.addEventListener('mouseenter', show);
+        el.addEventListener('mouseleave', () => tooltip.style.opacity = '0');
+        el.addEventListener('touchstart', show, { passive: true });
+      });
+    }
+
+    function renderSettings() {
+      document.getElementById('setting-moped-name').value = state.mopedName;
+      document.getElementById('setting-base-odo').value = getCurrentOdometer();
+      document.getElementById('info-rides-count').textContent = fmtKm(state.rides.length);
+      const bytes = new Blob([localStorage.getItem(ENC_STORAGE_KEY) || '']).size;
+      document.getElementById('info-storage-size').textContent = `${nfDec.format(bytes / 1024)} KB`;
+    }
+    function renderAll() {
+      renderDashboard();
+      if (currentView === 'rides') renderRides();
+      if (currentView === 'stats') renderStats();
+      if (currentView === 'settings') renderSettings();
+    }
+
+    function openRideModal(mode = 'current', editId = null) {
+      rideModalMode = mode;
+      allowConsistencyOverride = false;
+      const form = document.getElementById('ride-form');
+      form.reset();
+      document.getElementById('ride-edit-id').value = editId || '';
+      document.getElementById('ride-validation-alert').className = 'alert-box';
+      document.getElementById('ride-submit-btn').textContent = 'Speichern';
+      document.querySelectorAll('#ride-mode-toggle .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === mode);
+      });
+      if (editId) {
+        const r = state.rides.find(x => x.id === editId);
+        if (!r) return;
+        document.getElementById('ride-modal-title').textContent = 'Fahrt bearbeiten';
+        document.getElementById('ride-date').value = r.date;
+        document.getElementById('ride-time').value = r.time || '';
+        document.getElementById('ride-start').value = r.startKm;
+        document.getElementById('ride-end').value = r.endKm;
+        document.getElementById('ride-note').value = r.note || '';
+      } else {
+        document.getElementById('ride-modal-title').textContent = mode === 'backfill' ? 'Fahrt nachtragen' : 'Fahrt erfassen';
+        const today = getTodayISO();
+        document.getElementById('ride-date').value = today;
+        document.getElementById('ride-time').value = '';
+        const suggested = mode === 'backfill' ? getSuggestedStartKm(today, '') : getCurrentOdometer();
+        document.getElementById('ride-start').value = suggested;
+        document.getElementById('ride-end').value = '';
+      }
+      updateLiveDistance();
+      openModal('ride-modal');
+    }
+    function updateLiveDistance() {
+      const startRaw = document.getElementById('ride-start').value;
+      const endRaw = document.getElementById('ride-end').value;
+      const box = document.getElementById('live-distance-box');
+      const valEl = document.getElementById('live-distance-value');
+      box.classList.remove('invalid', 'warning');
+      if (startRaw === '' || endRaw === '') { valEl.textContent = '— km'; return; }
+      const start = Number(startRaw);
+      const end = Number(endRaw);
+      const diff = end - start;
+      if (diff < 0) { box.classList.add('invalid'); valEl.textContent = `${fmtKm(diff)} km (ungültig)`; }
+      else if (diff === 0) { box.classList.add('warning'); valEl.textContent = '0 km'; }
+      else { valEl.textContent = `${fmtKm(diff)} km`; }
+    }
+
+    document.getElementById('ride-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const alertBox = document.getElementById('ride-validation-alert');
+      const editId = document.getElementById('ride-edit-id').value || null;
+      const date = document.getElementById('ride-date').value;
+      const time = document.getElementById('ride-time').value;
+      const startKm = Math.round(Number(document.getElementById('ride-start').value));
+      const endKm = Math.round(Number(document.getElementById('ride-end').value));
+      const note = document.getElementById('ride-note').value.trim();
+      const showError = (msg) => { alertBox.textContent = msg; alertBox.className = 'alert-box error show'; };
+      if (!date) return showError('Bitte wähle ein gültiges Datum aus.');
+      if (!Number.isFinite(startKm) || !Number.isFinite(endKm) || startKm < 0 || endKm < 0) return showError('Bitte gib gültige, positive Kilometerstände ein.');
+      if (endKm < startKm) return showError('Der Endkilometerstand darf nicht kleiner als der Startkilometerstand sein.');
+      if (endKm === startKm) return showError('Die gefahrene Strecke beträgt 0 km. Bitte prüfe die Eingabe.');
+      const candidate = { date, time, startKm, endKm, distance: endKm - startKm, note };
+      const warnings = checkChronoConsistency(candidate, editId);
+      if (warnings.length > 0 && !allowConsistencyOverride) {
+        alertBox.innerHTML = `<strong>Hinweis zur Chronologie:</strong><br>${warnings.map(escapeHtml).join('<br>')}<br><em>Erneut auf „Trotzdem speichern“ klicken, um fortzufahren.</em>`;
+        alertBox.className = 'alert-box warn show';
+        document.getElementById('ride-submit-btn').textContent = 'Trotzdem speichern';
+        allowConsistencyOverride = true;
+        return;
+      }
+      if (editId) {
+        state.rides = state.rides.map(r => r.id === editId ? { ...candidate, id: editId } : r);
+        showToast('Fahrt aktualisiert', 'success');
+      } else {
+        state.rides.push({ ...candidate, id: generateId() });
+        showToast(`Fahrt gespeichert (+${fmtKm(candidate.distance)} km)`, 'success');
+      }
+      saveState();
+      closeModal('ride-modal');
+      renderAll();
+    });
+
+    document.querySelectorAll('[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+    document.querySelectorAll('.modal-backdrop').forEach(bd => {
+      bd.addEventListener('click', (e) => { if (e.target === bd) bd.classList.remove('open'); });
+    });
+    ['sidebar-add-btn', 'dash-add-btn', 'mobile-add-btn', 'rides-add-btn'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', () => openRideModal('current'));
+    });
+    const backfillBtn = document.getElementById('btn-backfill-quick');
+    if (backfillBtn) backfillBtn.addEventListener('click', () => openRideModal('backfill'));
+    const seeAllBtn = document.getElementById('btn-see-all-rides');
+    if (seeAllBtn) seeAllBtn.addEventListener('click', () => switchView('rides'));
+
+    document.querySelectorAll('#ride-mode-toggle .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        rideModalMode = btn.dataset.mode;
+        document.querySelectorAll('#ride-mode-toggle .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+        if (!document.getElementById('ride-edit-id').value) {
+          document.getElementById('ride-modal-title').textContent = rideModalMode === 'backfill' ? 'Fahrt nachtragen' : 'Fahrt erfassen';
+          const d = document.getElementById('ride-date').value || getTodayISO();
+          const t = document.getElementById('ride-time').value;
+          document.getElementById('ride-start').value = rideModalMode === 'backfill' ? getSuggestedStartKm(d, t) : getCurrentOdometer();
+          updateLiveDistance();
+        }
       });
     });
-    $("#expandAll").addEventListener("click",function(){
-      var ts=$$(".topic"); var anyClosed=ts.some(function(t){return !t.classList.contains("open")});
-      ts.forEach(function(t){t.classList.toggle("open",anyClosed);$(".topic-head",t).setAttribute("aria-expanded",anyClosed)});
+    ['ride-date', 'ride-time'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => {
+        if (rideModalMode === 'backfill' && !document.getElementById('ride-edit-id').value) {
+          const d = document.getElementById('ride-date').value;
+          const t = document.getElementById('ride-time').value;
+          if (d) {
+            document.getElementById('ride-start').value = getSuggestedStartKm(d, t);
+            updateLiveDistance();
+          }
+        }
+        allowConsistencyOverride = false;
+        document.getElementById('ride-submit-btn').textContent = 'Speichern';
+      });
     });
-    $$("[data-go]").forEach(function(b){b.addEventListener("click",function(){openTopic(b.dataset.go)})});
-  }
+    ['ride-start', 'ride-end'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        updateLiveDistance();
+        allowConsistencyOverride = false;
+        document.getElementById('ride-submit-btn').textContent = 'Speichern';
+      });
+    });
 
-  /* ---- Sitzung wiederherstellen ---- */
-  (async function(){
-    var rawKey=safeGet(sessionStorage,"barock_key"), u=safeGet(sessionStorage,"barock_user");
-    if(!rawKey||!ENC[u]||!window.crypto||!crypto.subtle) return;
-    try{
-      var key=await crypto.subtle.importKey("raw",unb64(rawKey),"AES-GCM",false,["decrypt"]);
-      showApp(u,await decryptWith(key,ENC[u]));
-    }catch(ex){ safeDel(sessionStorage,"barock_key"); safeDel(sessionStorage,"barock_user"); }
+    const quickOdoBtn = document.getElementById('btn-quick-odo');
+    if (quickOdoBtn) {
+      quickOdoBtn.addEventListener('click', () => {
+        document.getElementById('quick-odo-input').value = getCurrentOdometer();
+        openModal('odo-modal');
+      });
+    }
+    document.getElementById('btn-quick-odo-save').addEventListener('click', () => {
+      const val = Math.round(Number(document.getElementById('quick-odo-input').value));
+      if (!Number.isFinite(val) || val < 0) return showToast('Ungültiger Kilometerstand', 'error');
+      state.baseOdometer = val;
+      saveState();
+      closeModal('odo-modal');
+      renderAll();
+      showToast('Tachostand aktualisiert', 'success');
+    });
+
+    ['rides-search', 'rides-filter', 'rides-sort'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', renderRides);
+        el.addEventListener('change', renderRides);
+      }
+    });
+    document.querySelectorAll('#chart-period-tabs .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentChartPeriod = btn.dataset.period;
+        document.querySelectorAll('#chart-period-tabs .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderPeriodBarChart();
+      });
+    });
+
+    document.getElementById('btn-save-moped-name').addEventListener('click', () => {
+      const name = document.getElementById('setting-moped-name').value.trim();
+      if (!name) return showToast('Bitte einen Namen eingeben', 'error');
+      state.mopedName = name;
+      saveState();
+      renderAll();
+      showToast('Moped-Bezeichnung gespeichert', 'success');
+    });
+    document.getElementById('btn-save-base-odo').addEventListener('click', () => {
+      const val = Math.round(Number(document.getElementById('setting-base-odo').value));
+      if (!Number.isFinite(val) || val < 0) return showToast('Ungültiger Kilometerstand', 'error');
+      state.baseOdometer = val;
+      saveState();
+      renderAll();
+      showToast('Kilometerstand aktualisiert', 'success');
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `simson-tracker-backup-${getTodayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup erfolgreich exportiert', 'success');
+    });
+    document.getElementById('btn-import-json').addEventListener('click', () => {
+      document.getElementById('import-file-input').click();
+    });
+    document.getElementById('import-file-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || !Array.isArray(parsed.rides)) throw new Error('Ungültiges Format');
+          const validRides = parsed.rides.map(normalizeRide).filter(Boolean);
+          openConfirm({
+            title: 'Daten importieren?',
+            message: `Es wurden ${validRides.length} gültige Fahrten gefunden. Möchtest du die aktuellen Daten durch dieses Backup ersetzen?`,
+            okText: 'Importieren',
+            onConfirm: async () => {
+              state = {
+                mopedName: typeof parsed.mopedName === 'string' && parsed.mopedName.trim() ? parsed.mopedName.trim() : state.mopedName,
+                baseOdometer: Math.max(0, Math.round(Number(parsed.baseOdometer) || 0)),
+                themeId: BG_THEMES.some(t => t.id === parsed.themeId) ? parsed.themeId : state.themeId,
+                accentColor: /^#[0-9a-fA-F]{6}$/.test(parsed.accentColor || '') ? parsed.accentColor : state.accentColor,
+                accentColor2: /^#[0-9a-fA-F]{6}$/.test(parsed.accentColor2 || '') ? parsed.accentColor2 : state.accentColor2,
+                rides: validRides
+              };
+              applyAppearance();
+              await saveState();
+              renderAll();
+              showToast(`${validRides.length} Fahrten importiert`, 'success');
+            }
+          });
+        } catch {
+          showToast('Die Datei ist keine gültige Backup-JSON', 'error');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('btn-reset-all').addEventListener('click', () => {
+      openConfirm({
+        title: 'Alle Daten löschen?',
+        message: 'Dies löscht unwiderruflich alle gespeicherten Fahrten, Statistiken und Einstellungen.',
+        okText: 'Weiter',
+        onConfirm: () => {
+          setTimeout(() => {
+            openConfirm({
+              title: 'Endgültig zurücksetzen',
+              message: 'Dieser Vorgang kann nicht rückgängig gemacht werden.',
+              okText: 'Endgültig löschen',
+              requireText: 'LÖSCHEN',
+              onConfirm: async () => {
+                state = { ...DEFAULT_STATE, rides: [] };
+                localStorage.removeItem(STORAGE_KEY);
+                localStorage.removeItem(ENC_STORAGE_KEY);
+                localStorage.removeItem('simson_tracker_v1_1');
+                await saveState();
+                applyAppearance();
+                renderAll();
+                showToast('Alle Daten wurden zurückgesetzt', 'info');
+              }
+            });
+          }, 180);
+        }
+      });
+    });
+
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      const input = document.getElementById('confirm-input');
+      const req = input.dataset.required;
+      if (req && input.value.trim() !== req) {
+        showToast(`Bitte exakt "${req}" eintippen`, 'error');
+        return;
+      }
+      const cb = confirmCallback;
+      confirmCallback = null;
+      closeModal('confirm-modal');
+      if (typeof cb === 'function') Promise.resolve(cb()).catch(console.error);
+    });
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (currentView === 'dashboard') renderDashboard();
+        if (currentView === 'stats') renderStats();
+      }, 120);
+    });
+
+    // App stays locked until correct PIN — no data rendered, no plaintext in storage
+    updatePinDots(false);
   })();
-})();
-</script>
+  </script>
 </body>
 </html>
